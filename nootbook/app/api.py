@@ -150,3 +150,15 @@ async def predict_csv(file: UploadFile = File(...)):
 # Serve the 'sentinel' frontend folder directly from the repository root
 FRONTEND_DIR = os.path.join(REPO_ROOT, "sentinel")
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+if __name__ == "__main__":
+    import threading
+    import time
+    import webbrowser
+    import uvicorn
+
+    def open_browser():
+        time.sleep(2)
+        webbrowser.open("http://127.0.0.1:8000")
+
+    threading.Thread(target=open_browser, daemon=True).start()
+    uvicorn.run(app, host="127.0.0.1", port=8000)
