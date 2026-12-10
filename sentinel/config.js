@@ -1,18 +1,20 @@
-/* Sentinel front-end configuration. Edit this file; no other file needs to change.
-   The model itself never runs in the browser: it runs behind an API (see README.md). */
 window.SENTINEL_CONFIG = {
-  /* null  = no backend connected (real analysis is disabled).
-     ''    = same origin as this page (e.g. the backend also serves this site).
-     'http://localhost:8000' = a separate backend during development. */
-  API_URL: null,
-  PREDICT_PATH: '/api/predict',   // PROPOSED path, not confirmed by any backend yet
-  TIMEOUT_MS: 15000,
-  /* Show a confidence value only if the model really returns one AND its meaning is known. */
-  SHOW_CONFIDENCE: false,
-  /* Input schema: copy it from the real model (names, order, types, allowed values).
-     Left empty on purpose: no model file or schema was available, so nothing is guessed.
-     Entry shape:
-       { name: '<exact feature name>', label: 'Readable label', type: 'number' | 'text' | 'select',
-         required: true, min: 0, max: 100, step: 1, options: ['a','b'], hint: 'optional help text' } */
-  FEATURES: []
+   API_URL: '',
+   PREDICT_PATH: '/api/predict',
+   SIMULATE_PATH: '/api/simulate',
+   TIMEOUT_MS: 15000,
+   SHOW_CONFIDENCE: true,
+   FEATURES: [
+      { name: 'proto', label: 'Protocol', type: 'select', required: true, options: ['tcp', 'udp', 'icmp', 'arp', 'ospf'], hint: 'Network protocol' },
+      { name: 'service', label: 'Service', type: 'select', required: true, options: ['http', 'dns', 'smtp', 'ftp', 'ssh', 'unknown'], hint: 'Application service' },
+      { name: 'state', label: 'Connection State', type: 'select', required: true, options: ['FIN', 'INT', 'CON', 'REQ', 'RST'], hint: 'TCP/Flow state' },
+      { name: 'dur', label: 'Duration (sec)', type: 'number', required: true, min: 0, max: 100, step: 0.01, hint: 'Flow total duration' },
+      { name: 'sbytes', label: 'Source Bytes', type: 'number', required: true, min: 0, max: 10000000, step: 1, hint: 'Bytes sent from source' },
+      { name: 'dbytes', label: 'Destination Bytes', type: 'number', required: true, min: 0, max: 10000000, step: 1, hint: 'Bytes sent from destination' },
+      { name: 'spkts', label: 'Source Packets', type: 'number', required: true, min: 0, max: 100000, step: 1, hint: 'Packets sent from source' },
+      { name: 'dpkts', label: 'Destination Packets', type: 'number', required: true, min: 0, max: 100000, step: 1, hint: 'Packets sent from destination' },
+      { name: 'sttl', label: 'Source TTL', type: 'number', required: true, min: 0, max: 255, step: 1, hint: 'Source time-to-live (e.g. 62, 254)' },
+      { name: 'dttl', label: 'Destination TTL', type: 'number', required: true, min: 0, max: 255, step: 1, hint: 'Destination time-to-live (e.g. 252)' },
+      { name: 'rate', label: 'Packet Rate', type: 'number', required: true, min: 0, max: 1000000, step: 0.1, hint: 'Packets per second' }
+   ]
 };

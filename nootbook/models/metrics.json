@@ -1,0 +1,6 @@
+{
+    "model": "Tuned_XGBoost_Single",
+    "multiclass_accuracy": 83.38,
+    "weighted_f1": 0.8246,
+    "binary_accuracy": 95.27
+}

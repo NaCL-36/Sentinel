@@ -32,10 +32,15 @@
   var colors = readColors();
   var labels = [
     { key: 'n', en: 'Normal traffic', ar: 'حركة طبيعية' },
-    { key: 'd', en: 'DoS traffic', ar: 'حركة حجب خدمة' },
-    { key: 'p', en: 'Probe traffic', ar: 'حركة استطلاع' },
-    { key: 'r', en: 'R2L traffic', ar: 'حركة وصول عن بُعد' },
-    { key: 'u', en: 'U2R traffic', ar: 'حركة تصعيد صلاحيات' }
+    { key: 'g', en: 'Generic attack', ar: 'هجوم عام (Generic)' },
+    { key: 'e', en: 'Exploits attack', ar: 'استغلال ثغرات (Exploits)' },
+    { key: 'f', en: 'Fuzzers attack', ar: 'هجوم Fuzzers' },
+    { key: 'd', en: 'DoS attack', ar: 'حجب الخدمة (DoS)' },
+    { key: 'r', en: 'Reconnaissance', ar: 'استطلاع (Reconnaissance)' },
+    { key: 'a', en: 'Analysis attack', ar: 'تحليل (Analysis)' },
+    { key: 'b', en: 'Backdoor attack', ar: 'باب خلفي (Backdoor)' },
+    { key: 's', en: 'Shellcode attack', ar: 'هجوم Shellcode' },
+    { key: 'w', en: 'Worms attack', ar: 'ديدان الشبكة (Worms)' }
   ];
   var nodes = makeNodes(76);
   var edges = makeEdges(nodes);
@@ -43,11 +48,16 @@
   function readColors() {
     var style = window.getComputedStyle(root);
     return [
-      style.getPropertyValue('--cn').trim() || '#A88F82',
-      style.getPropertyValue('--cd').trim() || '#6F5A52',
-      style.getPropertyValue('--cp').trim() || '#A88F82',
-      style.getPropertyValue('--cr').trim() || '#CFC2B6',
-      style.getPropertyValue('--cu').trim() || '#E8DED2'
+      style.getPropertyValue('--cn').trim() || '#4E6B3E',
+      style.getPropertyValue('--cg').trim() || '#9A3B26',
+      style.getPropertyValue('--ce').trim() || '#B45309',
+      style.getPropertyValue('--cf').trim() || '#8A5F12',
+      style.getPropertyValue('--cd').trim() || '#B8422C',
+      style.getPropertyValue('--cr').trim() || '#3F5D70',
+      style.getPropertyValue('--ca').trim() || '#7A4668',
+      style.getPropertyValue('--cb').trim() || '#4B4E8C',
+      style.getPropertyValue('--cs').trim() || '#2E6F6D',
+      style.getPropertyValue('--cw').trim() || '#7C5841'
     ];
   }
 
@@ -55,7 +65,7 @@
     var result = [];
     for (var i = 0; i < count; i++) {
       var sample = Math.random();
-      var type = sample < 0.56 ? 0 : sample < 0.74 ? 1 : sample < 0.88 ? 2 : sample < 0.96 ? 3 : 4;
+      var type = sample < 0.36 ? 0 : sample < 0.59 ? 1 : sample < 0.76 ? 2 : sample < 0.86 ? 3 : sample < 0.92 ? 4 : sample < 0.96 ? 5 : sample < 0.975 ? 6 : sample < 0.985 ? 7 : sample < 0.995 ? 8 : 9;
       result.push({
         x: (Math.random() - 0.5) * 2.5,
         y: (Math.random() - 0.5) * 1.9,

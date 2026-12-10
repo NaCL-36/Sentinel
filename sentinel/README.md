@@ -1,49 +1,32 @@
-# Sentinel (educational graduation project)
+# Sentinel Frontend
 
-Static front end for a machine-learning intrusion-detection project. **No model file or Backend was available when this
-version was prepared**, so real model analysis is disabled and nothing about the model is assumed.
+Static web interface for **Sentinel**, an Explainable AI Network Intrusion Detection System (NIDS) trained on the **UNSW-NB15** dataset using a single **Tuned XGBoost** classifier with **SHAP** explainability.
 
-## Architecture (proposed)
-User -> website (this folder) -> API -> Backend (preprocessing + model) -> result shown in the website.
-The model never runs in the browser. The site does not capture network traffic and does not block anything.
+## Architecture
 
-## Run the site
-Open `index.html`, or serve the folder: `python -m http.server` and visit http://localhost:8000.
+`Browser UI (sentinel/)` -> `FastAPI Backend (nootbook/app/api.py)` -> `Feature Pipeline (nootbook/src/pipeline.py)` -> `Tuned XGBoost + SHAP Explainer` -> `JSON Prediction & Explanations`
 
-## What works now
-- Navigation, animations, themes, NSL-KDD KDDTrain+ statistics (published figures).
-- **Simulation** page: random records and fixed illustrative rules. It never calls the model.
-- **Model** page: schema-driven form, validation, request states (ready, analyzing, success, input error,
-  server/API error, empty or unexpected response), double-submit protection and configurable request timeout.
-- English/Arabic interface toggle, responsive RTL layout, appearance, contrast and motion preferences.
-- Account menu preview and local activity dashboard. It records up to 500 recent events in this browser only;
-  the demo login is not authentication and the log is not secure or shared across devices.
+## Run the Full-Stack Application
 
-## What is NOT done (needs your input)
-1. The trained model file and its framework (scikit-learn, PyTorch, ...).
-2. Exact feature names, order, types and allowed values, plus preprocessing used in training
-   (encoding, scaling, missing values). Put the feature list in `FEATURES` in `config.js`.
-3. The class labels the model predicts and a known input/output example.
-4. A Backend exposing the API below. None was created: a fake backend would pretend predictions work.
-5. Real account authentication, roles and a central admin audit trail. Current account and activity screens are local demos.
-6. Whether the model returns a confidence and how it is computed (`SHOW_CONFIDENCE` stays `false` until known).
-7. CSV upload: only add once the exact column names/order of the file are known. Not implemented.
+From the repository root, launch the FastAPI server (which serves both `/api/*` endpoints and the `sentinel/` UI at `/`):
 
-## Configure the API address
-Edit `config.js`: `API_URL: null` (disabled) | `''` (same origin) | `'http://localhost:8000'` (separate dev backend).
-A separate backend must allow CORS for the site's origin. No secrets belong in front-end files.
+```bash
+python -m uvicorn nootbook.app.api:app --reload --host 127.0.0.1 --port 8000
+```
 
-## Proposed API contract (UNCONFIRMED, adjust to the real Backend)
-`POST /api/predict` with `Content-Type: application/json`
+Then open `http://127.0.0.1:8000` in your browser.
 
-Request: `{ "record": { "<feature_name>": <value>, ... } }`
+## Key Features
 
-Response the UI understands: `{ "prediction": "<class label>" }`
-Optional: `"confidence": <number 0..1>`, shown only if `SHOW_CONFIDENCE` is true.
-Status codes: 400/422 = invalid record, other non-2xx = service error. Error bodies should avoid internal details.
+- **Overview & Dataset Explorer**: UNSW-NB15 benchmark metrics (257,673 total records: 175,341 training + 82,332 testing; 42 core features expanded to 50 before One-Hot Encoding; 10 target classes).
+- **Live Detection Demo**: Stream real UNSW-NB15 testing flows through `/api/simulate` with live XGBoost predictions and SHAP triggers, or step through local sample events.
+- **Model Analysis**: Submit custom UNSW-NB15 flow parameters (`proto`, `service`, `state`, `dur`, `sbytes`, `dbytes`, `spkts`, `dpkts`, `sttl`, `dttl`, `rate`) to `POST /api/predict` and inspect predicted class, attack flag, confidence score, and top SHAP reasons.
+- **Accessibility & Localization**: English/Arabic toggle with RTL layout support, dark/light/high-contrast themes, reduced-motion controls, and a local browser activity log.
 
-## Backend requirements (when you build it)
-Load the model safely for its format, validate inputs against the expected features, apply the same preprocessing
-in the same order as training, return the predicted class, handle errors without leaking internals, and document the
-dependencies. Do not store user inputs unless you document it. Packet capture and automatic blocking are separate
-components and are out of scope here.
+## Configuration (`config.js`)
+
+- `API_URL`: `''` (same-origin FastAPI serving both API and static frontend)
+- `PREDICT_PATH`: `'/api/predict'`
+- `SIMULATE_PATH`: `'/api/simulate'`
+- `SHOW_CONFIDENCE`: `true`
+- `FEATURES`: 11 core UNSW-NB15 input definitions (`proto`, `service`, `state`, `dur`, `sbytes`, `dbytes`, `spkts`, `dpkts`, `sttl`, `dttl`, `rate`)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sentinel | Machine-Learning Intrusion Detection</title>
-<meta name="description" content="Sentinel explores how machine learning can identify unusual network traffic using the NSL-KDD dataset. The detection demo is a simulation.">
+<meta name="description" content="Sentinel is an Explainable AI Network Intrusion Detection System (NIDS) trained on the UNSW-NB15 dataset with a Tuned XGBoost classifier and SHAP explainability.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -30,8 +30,8 @@
  <div class="hero">
   <div>
    <h1><span>Teaching the model to recognize</span> <em>normal</em> <span>network traffic.</span></h1>
-   <p class="lead">Sentinel is an educational graduation project on intrusion detection with machine learning. The idea: learn normal network behavior, then flag records that deviate from it. The demo on this site is a simulation.</p>
-   <div class="cta"><a class="btn p" href="#live">Try the simulation</a><a class="btn" href="#problems">What it solves</a></div>
+   <p class="lead">Sentinel is an Explainable AI Network Intrusion Detection System (NIDS) trained on the UNSW-NB15 dataset. Powered by a single Tuned XGBoost classifier and SHAP explainability, it achieves 95.27% binary attack detection accuracy and 83.58% multi-class accuracy across 10 traffic classes.</p>
+   <div class="cta"><a class="btn p" href="#live">Try the live demo</a><a class="btn" href="#model">Analyze a flow</a></div>
   </div>
   <div class="stage">
    <canvas id="gate" aria-label="Illustrative animation: packets approach a checkpoint; some are marked as suspicious"></canvas>
@@ -43,10 +43,10 @@
    <span class="chip" style="right:14px">Internet</span><span class="chip" style="left:14px">Server</span><span class="chip" style="top:auto;bottom:12px;left:50%;translate:-50% 0">Illustration only</span></div>
  </div>
  <div class="stats">
-  <div class="stat"><b data-c="125973">0</b><span>records in NSL-KDD KDDTrain+</span></div>
-  <div class="stat"><b data-c="41">0</b><span>features per connection record</span></div>
-  <div class="stat"><b data-c="5">0</b><span>classes: Normal plus 4 attack types</span></div>
-  <div class="stat"><b data-c="22544">0</b><span>records in KDDTest+</span></div>
+  <div class="stat"><b data-c="257673">0</b><span>total UNSW-NB15 records (175,341 training + 82,332 testing)</span></div>
+  <div class="stat"><b data-c="42">0</b><span>core features (50 engineered before One-Hot Encoding)</span></div>
+  <div class="stat"><b data-c="10">0</b><span>classes: Normal plus 9 attack categories</span></div>
+  <div class="stat"><b data-c="95.27" data-dec="2" data-suffix="%">0%</b><span>binary accuracy (83.58% multi-class · 0.8246 weighted F1)</span></div>
  </div>
 </div></section>
 
@@ -78,74 +78,72 @@
 
 <!-- DATASET -->
 <section class="view" id="dataset" tabindex="-1"><div class="wrap">
- <h2 class="h2">Built on NSL-KDD, a real research benchmark</h2>
- <p class="sub">NSL-KDD is a public benchmark derived from KDD'99 with duplicate records removed, used to train and compare intrusion detection models. The numbers below describe the published KDDTrain+ training set. They are dataset statistics, not results from this site.</p>
+ <h2 class="h2">Built on UNSW-NB15, a modern intrusion benchmark</h2>
+ <p class="sub">UNSW-NB15 contains 257,673 total network flow records (175,341 training + 82,332 testing) across Normal traffic and 9 modern attack categories. Sentinel trains a single Tuned XGBoost Classifier achieving 95.27% binary attack detection accuracy, 83.58% multi-class accuracy, and 0.8246 weighted F1-score with SHAP explainability.</p>
  <div class="split">
-  <div class="panel"><svg class="donut" viewBox="0 0 120 120" id="donut" role="img" aria-label="Class distribution of the NSL-KDD KDDTrain+ set: Normal 67,343; DoS 45,927; Probe 11,656; R2L 995; U2R 52"><g transform="rotate(-90 60 60)" id="rings"></g><text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="15" fill="var(--ink)">125,973</text><text x="60" y="72" text-anchor="middle" font-size="7" fill="var(--mute)">records</text></svg></div>
+  <div class="panel"><svg class="donut" viewBox="0 0 120 120" id="donut" role="img" aria-label="Class distribution of the UNSW-NB15 dataset (257,673 records): Normal 93,000; Generic 58,871; Exploits 44,525; Fuzzers 24,246; DoS 16,353; Reconnaissance 13,987; Analysis 2,677; Backdoor 2,329; Shellcode 1,511; Worms 174"><g transform="rotate(-90 60 60)" id="rings"></g><text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" fill="var(--ink)">257,673</text><text x="60" y="72" text-anchor="middle" font-size="7" fill="var(--mute)">records</text></svg></div>
   <div class="panel"><ul class="leg" id="leg"></ul></div>
  </div>
  <div class="feat">
-  <div><b>9</b>Basic features: duration, protocol, service, bytes</div>
-  <div><b>13</b>Content features: failed logins, root access</div>
-  <div><b>9</b>Time-based traffic features: counts in a 2-second window</div>
-  <div><b>10</b>Host-based features: counts over the last 100 connections</div>
+  <div><b>42</b>Core network features per flow (175,341 train + 82,332 test)</div>
+  <div><b>50</b>Engineered features before One-Hot Encoding (203 post-OHE)</div>
+  <div><b>10</b>Target classes: Normal plus 9 attack categories</div>
+  <div><b>95.27%</b>Binary accuracy (83.58% multi-class · 0.8246 weighted F1)</div>
  </div>
- <div class="src"><p>Sources</p><ul>
- <li><a href="https://www.unb.ca/cic/datasets/nsl.html" target="_blank" rel="noopener">NSL-KDD dataset page, Canadian Institute for Cybersecurity, University of New Brunswick</a>. The page may state that downloads are temporarily unavailable.</li>
- <li><a href="https://www.ee.torontomu.ca/~bagheri/papers/cisda.pdf" target="_blank" rel="noopener">Tavallaee, Bagheri, Lu and Ghorbani (2009), "A detailed analysis of the KDD CUP 99 data set"</a> (author-hosted PDF).</li>
+ <div class="src"><p>Sources &amp; Dataset Details</p><ul>
+ <li><a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset" target="_blank" rel="noopener">UNSW-NB15 Dataset, Australian Centre for Cyber Security (ACCS), UNSW Canberra</a>.</li>
+ <li><a href="https://doi.org/10.1109/MilCIS.2015.7348942" target="_blank" rel="noopener">Moustafa &amp; Slay (2015), "UNSW-NB15: A comprehensive data set for network intrusion detection systems"</a>.</li>
  </ul>
- <p>Class counts are the published KDDTrain+ figures (125,973 records) and describe the training set only. They are separate from the random event mix in the simulation.</p></div>
+ <p>Class counts represent the combined UNSW-NB15 dataset (257,673 total records: 175,341 training + 82,332 testing) across Normal and 9 attack categories: Exploits, Generic, Fuzzers, Reconnaissance, DoS, Analysis, Backdoor, Shellcode, and Worms.</p></div>
  </div></section>
 
 <!-- LIVE -->
 <section class="view" id="live" tabindex="-1" aria-labelledby="live-h"><div class="wrap">
- <h2 class="h2" id="live-h">Simulated detection demo</h2>
- <p class="sub">An educational simulation. Records are generated randomly in your browser. No network traffic is captured and no trained model is running.</p>
- <p class="note" role="note"><strong>Please note.</strong> Everything here is randomly generated for illustration. It is not real network traffic, and this site does not block anything. The "Why" column shows explanatory rules written for this simulation, not output from a model. The event mix is arbitrary and differs from the KDDTrain+ proportions.</p>
- <div class="ctl"><button class="btn" id="step" type="button">Generate one event</button><span id="state" class="mute"></span></div>
+ <h2 class="h2" id="live-h">Live detection demo</h2>
+ <p class="sub">Stream real UNSW-NB15 testing flows through Sentinel's Tuned XGBoost + SHAP API (/api/simulate), or generate illustrative UNSW-NB15 flow events locally.</p>
+ <p class="note" role="note"><strong>How this works.</strong> Clicking <em>Simulate live flows (API)</em> sends a request to the FastAPI backend to classify real UNSW-NB15 testing flows and return SHAP feature triggers. Clicking <em>Generate one sample event</em> creates an illustrative UNSW-NB15 record in the browser.</p>
+ <div class="ctl"><button class="btn p" id="simApi" type="button">Simulate live flows (API)</button><button class="btn" id="step" type="button">Generate one sample event</button><span id="simStatus" class="mute" role="status" aria-live="polite"></span><span id="state" class="mute"></span></div>
  <div class="live">
-  <div class="panel tw" role="region" aria-label="Simulated events table. Scrolls sideways on small screens." tabindex="0"><table><caption class="sr">Simulated connection records with a simulated class and the illustrative rule behind it. Newest first.</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Service</th><th scope="col">Flag</th><th scope="col">Src bytes</th><th scope="col">Simulated class</th><th scope="col">Why (illustrative rule)</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <div class="panel gauge"><span class="mute">Non-normal share of the last 30 simulated events</span><b id="lvl">0%</b>
-   <div class="bars" id="bars" role="group" aria-label="Simulated class distribution over the last 30 events"></div></div>
+  <div class="panel tw" role="region" aria-label="Detected network flow events table. Scrolls sideways on small screens." tabindex="0"><table><caption class="sr">UNSW-NB15 flow records with classification and SHAP triggers or illustrative rules. Newest first.</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Service</th><th scope="col">State / Dst bytes</th><th scope="col">Src bytes</th><th scope="col">Classification</th><th scope="col">Why / SHAP triggers</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="panel gauge"><span class="mute">Attack share of the last 30 events</span><b id="lvl">0%</b>
+   <div class="bars" id="bars" role="group" aria-label="Traffic class distribution over the last 30 events"></div></div>
  </div>
  <div id="sr" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 </div></section>
 
 <!-- PIPELINE -->
 <section class="view" id="pipeline" tabindex="-1"><div class="wrap">
- <h2 class="h2">Proposed pipeline (concept)</h2>
- <p class="sub">A concept for how a detector could work. This site only visualizes the idea; capture, feature extraction and classification are not implemented here.</p>
+ <h2 class="h2">How Sentinel works</h2>
+ <p class="sub">An end-to-end Explainable AI intrusion detection pipeline trained on UNSW-NB15 using domain feature engineering, a single Tuned XGBoost Classifier, and SHAP explainability.</p>
  <div class="pipe" id="pipe">
-  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M6 14h32M6 22h32M6 30h20"/></svg><h3>Capture</h3><p>Planned: read connection records from a network or from a dataset.</p></div>
-  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><rect x="8" y="8" width="12" height="12"/><rect x="24" y="8" width="12" height="12"/><rect x="8" y="24" width="12" height="12"/><rect x="24" y="24" width="12" height="12"/></svg><h3>Extract features</h3><p>Planned: compute features such as duration, bytes, flags and counts.</p></div>
-  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="32" r="4"/><circle cx="22" cy="22" r="4"/><circle cx="34" cy="22" r="4"/><path d="M14 12l4 8M14 32l4-8M26 22h4"/></svg><h3>ML model</h3><p>Planned: compare records with the learned normal pattern.</p></div>
-  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M8 10h28l-10 14v10l-8-4V24z"/></svg><h3>Classify</h3><p>Planned: label each record as Normal, DoS, Probe, R2L or U2R.</p></div>
-  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M22 8a10 10 0 0 1 10 10c0 8 4 10 4 10H8s4-2 4-10A10 10 0 0 1 22 8zM18 34a4 4 0 0 0 8 0"/></svg><h3>Report</h3><p>Planned: show the result with a reason. Blocking would be done by other tools.</p></div>
+  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M6 14h32M6 22h32M6 30h20"/></svg><h3>Ingest</h3><p>Load UNSW-NB15 network flows (42 core features) via live simulation, CSV upload, or single-flow JSON API.</p></div>
+  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><rect x="8" y="8" width="12" height="12"/><rect x="24" y="8" width="12" height="12"/><rect x="8" y="24" width="12" height="12"/><rect x="24" y="24" width="12" height="12"/></svg><h3>Engineer</h3><p>Expand 42 features to 50 via domain ratios, apply log1p stabilization, One-Hot Encoding (203 features), and RobustScaler.</p></div>
+  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="32" r="4"/><circle cx="22" cy="22" r="4"/><circle cx="34" cy="22" r="4"/><path d="M14 12l4 8M14 32l4-8M26 22h4"/></svg><h3>Tuned XGBoost</h3><p>Single regularized XGBoost model achieving 95.27% binary accuracy, 83.58% multi-class accuracy, and 0.8246 weighted F1.</p></div>
+  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M8 10h28l-10 14v10l-8-4V24z"/></svg><h3>Classify</h3><p>Assign each flow to Normal or one of 9 attack categories: Exploits, Generic, Fuzzers, Reconnaissance, DoS, Analysis, Backdoor, Shellcode, or Worms.</p></div>
+  <div class="step"><svg viewBox="0 0 44 44" fill="none" stroke="var(--br)" stroke-width="2.500" stroke-linecap="round"><path d="M22 8a10 10 0 0 1 10 10c0 8 4 10 4 10H8s4-2 4-10A10 10 0 0 1 22 8zM18 34a4 4 0 0 0 8 0"/></svg><h3>Explain (SHAP)</h3><p>Compute TreeExplainer SHAP attributions to surface top feature triggers behind every flagged attack.</p></div>
  </div>
   <div class="flow"><i></i></div>
-  <div class="cmp"><table><caption class="sr">General comparison of approaches. No results from this project are claimed.</caption><thead><tr><th scope="col"></th><th scope="col">Signature-based</th><th scope="col">ML approach (concept)</th></tr></thead><tbody>
-   <tr><th scope="row">Knowledge</th><td>Known attack fingerprints</td><td>Learned normal behavior</td></tr>
-   <tr><th scope="row">New attacks</th><td>May be missed</td><td>May be caught if behavior differs from normal (not measured here)</td></tr>
-   <tr><th scope="row">Alert volume</th><td>Can be high</td><td>Depends on the model and tuning (not measured here)</td></tr></tbody></table></div>
+  <div class="cmp"><table><caption class="sr">Comparison between signature-based tools and Sentinel's Tuned XGBoost + SHAP approach.</caption><thead><tr><th scope="col"></th><th scope="col">Signature-based</th><th scope="col">Sentinel (Tuned XGBoost + SHAP)</th></tr></thead><tbody>
+   <tr><th scope="row">Knowledge</th><td>Known static attack fingerprints</td><td>Learned patterns across 50 engineered UNSW-NB15 features</td></tr>
+   <tr><th scope="row">Detection accuracy</th><td>Misses novel or obfuscated variants</td><td>95.27% binary accuracy · 83.58% multi-class · 0.8246 weighted F1</td></tr>
+   <tr><th scope="row">Explainability</th><td>Rule match only</td><td>Top SHAP feature attributions per flagged attack flow</td></tr></tbody></table></div>
  </div></section>
 
  <section class="view" id="about" tabindex="-1" aria-labelledby="about-h"><div class="wrap">
-  <h2 class="h2" id="about-h">About this project</h2>
-  <p class="sub">Sentinel explores how machine learning can help identify unusual network traffic. Using the NSL-KDD dataset as a reference, it illustrates how connection records can be classified as normal or associated with attack types. The demo presents this idea through a browser-based simulation.</p>
+  <h2 class="h2" id="about-h">About Sentinel</h2>
+  <p class="sub">Sentinel is an end-to-end, Explainable AI-powered Network Intrusion Detection System (NIDS) trained on the UNSW-NB15 dataset (257,673 total records: 175,341 training + 82,332 testing). It pairs a single Tuned XGBoost Classifier with SHAP explanations behind a FastAPI backend.</p>
   <div class="panel" style="margin-top:20px"><h3>Run it locally</h3>
-   <p>Open <code>index.html</code> in a browser. If you prefer a local server, run <code>python -m http.server</code> in the project folder and visit <code>http://localhost:8000</code>. Fonts load from Google Fonts when online and fall back to system fonts otherwise.</p>
-   <p class="mute">Repository and contact details have not been published yet.</p>
-   <!-- Add the repository URL and contact details here once they are available. -->
+   <p>Start the FastAPI backend and static frontend from the repository root with <code>python -m uvicorn nootbook.app.api:app --reload --host 127.0.0.1 --port 8000</code> and visit <code>http://127.0.0.1:8000</code>. Fonts load from Google Fonts when online and fall back to system fonts otherwise.</p>
   </div>
  </div></section>
 
  <section class="view" id="model" tabindex="-1" aria-labelledby="model-h"><div class="wrap">
   <h2 class="h2" id="model-h">Model analysis</h2>
-  <p class="sub">Send one record to a machine-learning model that runs behind an API. Entering a record by hand is not network capture, and this site does not block anything. The simulation page is separate and never calls the model.</p>
+  <p class="sub">Send a UNSW-NB15 network flow record to Sentinel's Tuned XGBoost + SHAP backend (<code>/api/predict</code>) to inspect the predicted traffic class, attack status, confidence score, and top SHAP triggers.</p>
   <div id="mstatus" class="note" role="status" aria-live="polite"></div>
   <div class="panel"><div id="mfields" class="mgrid" aria-label="Model input fields"></div>
-   <div class="ctl" style="margin-top:20px"><button class="btn p" id="msend" type="button">Analyze record</button></div></div>
-  <div class="panel" id="mresult" hidden style="margin-top:20px"><h3>Result from the model service</h3><p id="mclass" class="mclass"></p><p id="mconf" class="mute"></p></div>
+   <div class="ctl" style="margin-top:20px"><button class="btn p" id="msend" type="button">Analyze record</button><button class="btn" id="mfillNormal" type="button">Load Normal sample</button><button class="btn" id="mfillAttack" type="button">Load Attack sample</button></div></div>
+  <div class="panel" id="mresult" hidden style="margin-top:20px"><h3>Result from Sentinel API</h3><p id="mclass" class="mclass"></p><p id="mattack" class="mute"></p><p id="mconf" class="mute"></p><div id="mshap" class="mshap" hidden></div></div>
  </div></section>
 
  <section class="view" id="login" tabindex="-1" aria-labelledby="login-h"><div class="wrap auth-wrap">
