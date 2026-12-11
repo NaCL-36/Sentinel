@@ -91,10 +91,10 @@ nootbook/models/
 
 ### 1. Prerequisites
 
-Ensure Python 3.10+ is installed along with the required backend dependencies:
+Ensure Python 3.10+ is installed, then install the project dependencies from `requirements.txt`:
 
 ```bash
-pip install fastapi uvicorn joblib numpy pandas scikit-learn xgboost shap python-multipart
+pip install -r requirements.txt
 ```
 
 ### 2. Start the Server

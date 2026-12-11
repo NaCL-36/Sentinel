@@ -1,0 +1,17 @@
+# Sentinel NIDS - Backend & API Runtime
+fastapi>=0.165.2
+uvicorn>=0.55.0
+python-multipart>=0.0.34
+pydantic>=2.14.4
+
+# ML Pipeline, Model Inference & Explainability
+numpy>=2.5.3
+pandas>=3.1.1
+scikit-learn>=1.9.1
+xgboost>=3.4.1
+shap>=0.54.1
+joblib>=1.6.0
+
+# Notebook Training & Visualization (nootbook/Sentinel_Model.ipynb)
+matplotlib>=3.11.2
+seaborn>=0.13.2
