@@ -15,6 +15,12 @@ window.SENTINEL_CONFIG = {
       { name: 'dpkts', label: 'Destination Packets', type: 'number', required: true, min: 0, max: 100000, step: 1, hint: 'Packets sent from destination' },
       { name: 'sttl', label: 'Source TTL', type: 'number', required: true, min: 0, max: 255, step: 1, hint: 'Source time-to-live (e.g. 62, 254)' },
       { name: 'dttl', label: 'Destination TTL', type: 'number', required: true, min: 0, max: 255, step: 1, hint: 'Destination time-to-live (e.g. 252)' },
-      { name: 'rate', label: 'Packet Rate', type: 'number', required: true, min: 0, max: 1000000, step: 0.1, hint: 'Packets per second' }
+      { name: 'rate', label: 'Packet Rate', type: 'number', required: true, min: 0, max: 1000000, step: 0.1, hint: 'Packets per second' },
+      { name: 'sload', label: 'Source Load', type: 'number', required: true, min: 0, max: 1000000000, step: 0.1, hint: 'Source bits per second' },
+      { name: 'dload', label: 'Destination Load', type: 'number', required: true, min: 0, max: 1000000000, step: 0.1, hint: 'Destination bits per second' },
+      { name: 'smean', label: 'Mean Source Packet Size', type: 'number', required: true, min: 0, max: 10000000, step: 0.1, hint: 'Mean source packet size' },
+      { name: 'dmean', label: 'Mean Destination Packet Size', type: 'number', required: true, min: 0, max: 10000000, step: 0.1, hint: 'Mean destination packet size' },
+      { name: 'ct_state_ttl', label: 'Connection State TTL Count', type: 'number', required: true, min: 0, max: 255, step: 1, hint: 'Connections sharing state and TTL' },
+      { name: 'ct_srv_dst', label: 'Service-Destination Count', type: 'number', required: true, min: 0, max: 100000, step: 1, hint: 'Connections to the same service and destination' }
    ]
 };
