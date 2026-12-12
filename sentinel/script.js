@@ -1,15 +1,16 @@
 (function(){
  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
  var V=$$('.view'),L=$$('#nav a'),root=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');
- var savedMotion=localStorage.getItem('sentinelMotion'),motion=savedMotion===null?!mq.matches:savedMotion==='on',chosen=savedMotion!==null,fmt=function(n){return n.toLocaleString('en-US')};
- if(chosen)root.dataset.motion=motion?'on':'off';
- var TITLES={home:'Overview',problems:'Problems',dataset:'Dataset',live:'Live demo',pipeline:'How it works',model:'Model analysis',about:'About',login:'Log in',settings:'Settings',privacy:'Privacy',help:'Help & support',admin:'Admin activity'};
+ var savedMotion=localStorage.getItem('sentinelMotion'),motion=savedMotion===null||savedMotion==='on'?true:savedMotion==='system'?!mq.matches:false,chosen=savedMotion!==null&&savedMotion!=='system',fmt=function(n){return n.toLocaleString('en-US')};
+ root.dataset.motion=motion?'on':'off';
+ var TITLES={welcome:'Welcome',home:'Overview',problems:'Problems',dataset:'Dataset',live:'Live demo',pipeline:'How it works',model:'Model analysis',about:'About',login:'Log in',settings:'Settings',privacy:'Privacy',help:'Help & support',admin:'Admin activity'};
  var NAMES={n:'Normal',g:'Generic',e:'Exploits',f:'Fuzzers',d:'DoS',r:'Reconnaissance',a:'Analysis',b:'Backdoor',s:'Shellcode',w:'Worms'};
  var CLASS_TO_KEY={};
  Object.keys(NAMES).forEach(function(k){CLASS_TO_KEY[NAMES[k].toLowerCase()]=k});
  var DATA=[['n',93000],['g',58871],['e',44525],['f',24246],['d',16353],['r',13987],['a',2677],['b',2329],['s',1511],['w',174]],TOT=257673;
  var AUDIT_KEY='sentinelActivityLog',previousRoute=null,auditPage=0;
- var AR={Overview:'نظرة عامة',Problems:'المشكلات',Dataset:'مجموعة البيانات','Live demo':'العرض المباشر',Model:'النموذج','How it works':'آلية العمل',About:'عن Sentinel','Log in':'تسجيل الدخول','Admin activity':'نشاط الإدارة',Settings:'الإعدادات',Privacy:'الخصوصية','Help & support':'المساعدة والدعم','Log out':'تسجيل الخروج',
+ var AR={Welcome:'ترحيب',Overview:'نظرة عامة',Problems:'المشكلات',Dataset:'مجموعة البيانات','Live demo':'العرض المباشر',Model:'النموذج','How it works':'آلية العمل',About:'عن Sentinel','Log in':'تسجيل الدخول','Admin activity':'نشاط الإدارة',Settings:'الإعدادات',Privacy:'الخصوصية','Help & support':'المساعدة والدعم','Log out':'تسجيل الخروج',
+ 'See the signal.':'اكتشف الإشارة.','Understand':'افهم','the threat.':'التهديد.','Explainable network security':'أمن شبكات قابل للتفسير','Meet Sentinel: a machine-learning network intrusion detection project built to classify traffic and show why a flow looks suspicious.':'تعرّف على Sentinel، مشروع لكشف التسلل إلى الشبكات باستخدام تعلّم الآلة، يصنّف حركة المرور ويوضح أسباب الاشتباه في التدفق.','Explore Sentinel':'استكشف Sentinel','Open live demo':'افتح العرض المباشر','binary accuracy':'دقة التصنيف الثنائي','traffic classes':'فئات حركة المرور','feature explanations':'تفسيرات السمات','FLOW':'تدفق','ANALYZED':'تم تحليله','MODEL':'النموذج','READY':'جاهز','EXPLAINABLE AI':'ذكاء اصطناعي قابل للتفسير','UNSW-NB15 · TUNED XGBOOST · SHAP':'UNSW-NB15 · XGBOOST مضبوط · SHAP','Scroll to explore':'مرر للاستكشاف','OBSERVE':'راقب','CLASSIFY':'صنّف','EXPLAIN':'فسّر','NETWORK SECURITY':'أمن الشبكات','SENTINEL · NETWORK INTRUSION DETECTION':'SENTINEL · كشف التسلل إلى الشبكات','Make network activity':'اجعل نشاط الشبكة','make sense.':'واضحًا.','Explore the dataset, inspect a sample flow, or see how Sentinel explains a prediction.':'استكشف مجموعة البيانات، وافحص تدفقًا تجريبيًا، أو تعرّف على كيفية تفسير Sentinel للنتيجة.','Back to welcome':'العودة إلى الترحيب','Explainable AI · UNSW-NB15':'ذكاء اصطناعي قابل للتفسير · UNSW-NB15','Research project interface':'واجهة مشروع بحثي',
  'Try the live demo':'جرّب العرض المباشر','Analyze a flow':'تحليل تدفق شبكي','Three problems every network faces':'ثلاث مشكلات تواجه كل شبكة','Common security challenges that motivate this project.':'تحديات أمنية شائعة ألهمت فكرة هذا المشروع.','Built on UNSW-NB15, a modern intrusion benchmark':'مبني على معيار UNSW-NB15 الحديث لكشف التسلل','Live detection demo':'عرض الكشف المباشر','Simulate live flows (API)':'محاكاة تدفقات مباشرة (API)','Generate one sample event':'إنشاء حدث عينة واحد','How Sentinel works':'كيف يعمل Sentinel','About Sentinel':'عن Sentinel','Run it locally':'تشغيله محليًا','Model analysis':'تحليل النموذج','Welcome back':'مرحبًا بعودتك','Continue to demo account':'متابعة إلى الحساب التجريبي','Personalize Sentinel on this device. Your preferences stay in this browser.':'خصّص Sentinel على هذا الجهاز. تُحفظ تفضيلاتك في هذا المتصفح.','Appearance':'المظهر','Language':'اللغة','Color theme':'نمط الألوان','Use system setting':'حسب إعداد الجهاز','Light':'فاتح','Dark':'داكن','Text size':'حجم النص','Default':'افتراضي','Large':'كبير','Largest':'أكبر','Increase contrast':'زيادة التباين','Accessibility & motion':'إمكانية الوصول والحركة','Enable decorative motion':'تشغيل الحركة التزيينية','Use system motion preference':'استخدام تفضيل النظام للحركة','Simulation':'المحاكاة','Generate events automatically':'إنشاء الأحداث تلقائيًا','Fast · 0.7 sec':'سريع · 0.7 ثانية','Normal · 1.4 sec':'عادي · 1.4 ثانية','Slow · 3 sec':'بطيء · 3 ثوانٍ','Visible table rows':'صفوف الجدول الظاهرة','Privacy on this device':'الخصوصية على هذا الجهاز','Sign out of demo account':'تسجيل الخروج من الحساب التجريبي','Advanced settings & tools':'إعدادات وأدوات متقدمة','Request timeout':'مهلة الطلب','Export visible events (CSV)':'تصدير الأحداث الظاهرة (CSV)','Reset simulation':'إعادة ضبط المحاكاة','Copy diagnostics':'نسخ معلومات التشخيص','Reset all settings':'إعادة ضبط كل الإعدادات','Privacy':'الخصوصية','Help & support':'المساعدة والدعم','Admin activity':'سجل نشاط الإدارة','Review activity recorded by this browser for this Sentinel site.':'راجع النشاط الذي سجله هذا المتصفح لموقع Sentinel.','Filter events':'تصفية الأحداث','All activity':'كل الأنشطة','Account':'الحساب','System':'النظام','Search log':'البحث في السجل','Search activity':'ابحث في الأنشطة','Export activity (CSV)':'تصدير السجل (CSV)','Clear activity log':'مسح سجل النشاط','Total events':'إجمالي الأحداث','Login events':'أحداث الدخول','Model requests':'طلبات النموذج',
  'Account menu':'قائمة الحساب','Navigation':'التنقل','Open navigation':'فتح التنقل','Close navigation':'إغلاق التنقل','Skip to content':'تخطي إلى المحتوى','Illustrative animation: packets approach a checkpoint; some are marked as suspicious':'رسم توضيحي لحزم بيانات تمر عبر نقطة فحص، ويُشار إلى بعضها كمشبوهة',
  'Teaching the model to recognize':'تدريب النموذج على تمييز','normal':'طبيعية','network traffic.':'حركة الشبكة',
@@ -30,10 +31,17 @@
   part.forEach(function(x){var tr=document.createElement('tr'),d=new Date(x.time),vals=[isNaN(d.getTime())?x.time:d.toLocaleString(),x.category,x.action,x.details];vals.forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
   $('#auditEmpty').hidden=shown.length>0;$('#auditPageLabel').textContent=shown.length?(localStorage.getItem('sentinelLanguage')==='ar'?'من ':'')+(start+1)+'–'+Math.min(start+size,shown.length)+(localStorage.getItem('sentinelLanguage')==='ar'?' من أصل ':' / ')+shown.length:'0 / 0';$('#auditPrev').disabled=auditPage===0;$('#auditNext').disabled=auditPage>=pages-1;applyLanguage();
  }
- function cur(){var v=document.querySelector('.view.on');return v?v.id:'home'}
+ function cur(){var v=document.querySelector('.view.current-view');return v?v.id:'welcome'}
+ function setCurrentView(id){var view=document.getElementById(id);if(!view||view.hidden)return;var old=cur();
+  root.dataset.activeView=id;
+  V.forEach(function(v){v.classList.toggle('current-view',v===view)});
+  L.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  requestAnimationFrame(function(){moveSlide($('#nav a.on'))});
+  $('#cur').textContent=tx(TITLES[id]||'Welcome');document.title='Sentinel | '+tx(TITLES[id]||'Welcome');if(old!==id)play(id)
+ }
  /* motion control: follows the system preference unless the user chooses */
  function paintMt(){var s=$('#state');if(s)s.textContent=tx(demoAuto?'Auto sample events enabled.':'Automatic sample generation is paused.');var mp=$('#motionPref');if(mp)mp.textContent=tx(mq.matches?'Your system requests reduced motion.':'Your system allows motion.')}
- function setMotion(on,explicit){motion=on;if(explicit){chosen=true;localStorage.setItem('sentinelMotion',on?'on':'off');root.dataset.motion=on?'on':'off'}paintMt();play(cur())}
+ function setMotion(on,explicit){motion=on;root.dataset.motion=motion?'on':'off';if(explicit){chosen=true;savedMotion=motion?'on':'off';localStorage.setItem('sentinelMotion',savedMotion)}paintMt();play(cur());syncRevealMotion()}
  if(mq.addEventListener)mq.addEventListener('change',function(){if(!chosen){setMotion(!mq.matches,false);if(motionToggle)motionToggle.checked=motion}});
  /* dataset donut and legend (UNSW-NB15 10 classes, 257,673 total records) */
  var rings=$('#rings'),acc=0;
@@ -53,27 +61,27 @@
   clearInterval(pt);var s=$$('.step'),i=0;
   if(id=='pipeline'&&motion){pt=setInterval(function(){s.forEach(function(e,j){e.classList.toggle('hot',j==i)});i=(i+1)%s.length},1000)}else s.forEach(function(e){e.classList.remove('hot')});
  }
- /* island navigation */
- function setIsl(o){$('#island').classList.toggle('open',o);$('#tg').setAttribute('aria-expanded',o);$('#tg').setAttribute('aria-label',tx(o?'Close navigation':'Open navigation'));$('#menu').inert=!o}
- setIsl(false);var ht,first=true;
- $('#tg').addEventListener('click',function(){setIsl(!$('#island').classList.contains('open'))});
- if(matchMedia('(hover:hover)').matches){var i0=$('#island');i0.addEventListener('mouseenter',function(){clearTimeout(ht);setIsl(true)});i0.addEventListener('mouseleave',function(){ht=setTimeout(function(){setIsl(false)},350)})}
- document.addEventListener('click',function(e){if(!$('#island').contains(e.target))setIsl(false)});
- L.forEach(function(a){a.addEventListener('click',function(){setIsl(false)})});
- addEventListener('keydown',function(e){if(e.key=='Escape'&&$('#island').classList.contains('open')){setIsl(false);$('#tg').focus()}});
+ /* Slide Tabs navigation: a shared pill follows hover, focus, and current view. */
+ var nav=$('#nav'),slide=document.createElement('span');slide.className='nav-slide';slide.setAttribute('aria-hidden','true');nav.prepend(slide);
+ function moveSlide(a){if(!a)return;var nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();slide.style.setProperty('--slide-x',(ar.left-nr.left+nav.scrollLeft)+'px');slide.style.setProperty('--slide-w',ar.width+'px');slide.classList.add('ready')}
+ L.forEach(function(a){a.addEventListener('pointerenter',function(){moveSlide(a)});a.addEventListener('focus',function(){moveSlide(a)});a.addEventListener('click',function(){moveSlide(a)})});
+ nav.addEventListener('pointerleave',function(){moveSlide(nav.querySelector('a.on'))});nav.addEventListener('focusout',function(){requestAnimationFrame(function(){if(!nav.contains(document.activeElement))moveSlide(nav.querySelector('a.on'))})});
+ nav.addEventListener('scroll',function(){moveSlide(nav.querySelector('a.on'))},{passive:true});addEventListener('resize',function(){moveSlide(nav.querySelector('a.on'))});
+ function setIsl(){var open=true;$('#island').classList.add('open');$('#tg').setAttribute('aria-expanded','true');$('#menu').inert=false}
+ setIsl();var first=true;$('#tg').hidden=true;
+ document.addEventListener('click',function(e){if(!$('#island').contains(e.target))setIsl()});
  /* router */
- function go(){var h=(location.hash||'#home').slice(1),nx=document.getElementById(h);if(h==='admin'&&!sessionStorage.getItem('sentinelDemoUser')){h='login';nx=$('#login')}if(!nx||!nx.classList.contains('view')){nx=$('#home');h='home'}
-  var c=document.querySelector('.view.on');
-  L.forEach(function(a){var on=a.getAttribute('href')=='#'+h;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');$('#cur').textContent=tx(a.dataset.l)}else a.removeAttribute('aria-current')});
-  document.title='Sentinel | '+tx(TITLES[h]);setIsl(false);closeAccountMenu();if(previousRoute!==h){audit('system','Page opened',TITLES[h]);previousRoute=h}
-  if(c===nx)return;
-  var is=$('#island');is.classList.remove('ping');void is.offsetWidth;if(motion)is.classList.add('ping');
-  function show(){V.forEach(function(v){v.classList.remove('on','out')});nx.classList.add('on');scrollTo(0,0);play(h);if(!first)nx.focus({preventScroll:true});first=false}
-  if(c&&motion){c.classList.add('out');setTimeout(show,260)}else show()}
+ function go(){var h=(location.hash||'#welcome').slice(1),nx=document.getElementById(h);if(h==='admin'&&!sessionStorage.getItem('sentinelDemoUser')){h='login';nx=$('#login');history.replaceState(null,'','#login')}if(!nx||!nx.classList.contains('view')||nx.hidden){nx=$('#welcome');h='welcome'}
+  var changed=cur()!==h;V.forEach(function(v){v.classList.toggle('on',v===nx)});setCurrentView(h);
+  setIsl(false);closeAccountMenu();if(previousRoute!==h){audit('system','Page opened',TITLES[h]);previousRoute=h}
+  if(changed){var is=$('#island');is.classList.remove('ping');void is.offsetWidth;if(motion)is.classList.add('ping')}
+  var top=h==='welcome'?0:Math.max(0,nx.getBoundingClientRect().top+window.scrollY-92);
+  window.scrollTo({top:top,behavior:first||!motion?'auto':'smooth'});if(!first)nx.focus({preventScroll:true});first=false}
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.hash.slice(1),dest=document.getElementById(id);if(!dest||!dest.classList.contains('view')||dest.hidden)return;e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);go()});
  /* local demo account menu; no password is stored or sent */
  var accountMenu=$('#accountMenu'),profileButton=$('#profileButton'),loginLink=$('#loginLink');
  function closeAccountMenu(){if(!accountMenu)return;accountMenu.classList.remove('open');accountMenu.setAttribute('aria-hidden','true');accountMenu.inert=true;profileButton.setAttribute('aria-expanded','false')}
- function renderAccount(){var signed=!!sessionStorage.getItem('sentinelDemoUser');loginLink.hidden=signed;profileButton.hidden=!signed;$('#adminMenuLink').hidden=!signed}
+ function renderAccount(){var signed=!!sessionStorage.getItem('sentinelDemoUser'),admin=$('#admin');loginLink.hidden=signed;profileButton.hidden=!signed;$('#adminMenuLink').hidden=!signed;admin.hidden=!signed}
  profileButton.addEventListener('click',function(){var open=!accountMenu.classList.contains('open');if(open){accountMenu.classList.add('open');accountMenu.setAttribute('aria-hidden','false');accountMenu.inert=false;audit('account','Account menu opened')}else closeAccountMenu();profileButton.setAttribute('aria-expanded',String(open))});
  document.addEventListener('click',function(e){if(!$('#account').contains(e.target))closeAccountMenu()});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&accountMenu.classList.contains('open')){closeAccountMenu();profileButton.focus()}});
@@ -86,7 +94,7 @@
  fontScale.value=localStorage.getItem('sentinelFontScale')||'normal';root.dataset.fontScale=fontScale.value;fontScale.addEventListener('change',function(){root.dataset.fontScale=fontScale.value;localStorage.setItem('sentinelFontScale',fontScale.value);audit('settings','Text size changed',fontScale.value)});
  highContrast.checked=localStorage.getItem('sentinelContrast')==='on';if(highContrast.checked)root.dataset.contrast='high';highContrast.addEventListener('change',function(){if(highContrast.checked)root.dataset.contrast='high';else root.removeAttribute('data-contrast');localStorage.setItem('sentinelContrast',highContrast.checked?'on':'off');audit('settings','Contrast preference changed',highContrast.checked?'High contrast':'Standard contrast')});
  motionToggle.checked=motion;motionToggle.addEventListener('change',function(){setMotion(motionToggle.checked,true);audit('settings','Motion preference changed',motion?'Enabled':'Disabled')});
- $('#systemMotion').addEventListener('click',function(){localStorage.removeItem('sentinelMotion');chosen=false;root.removeAttribute('data-motion');motion=!mq.matches;motionToggle.checked=motion;paintMt();play(cur());audit('settings','Motion preference reset','Following system preference')});
+ $('#systemMotion').addEventListener('click',function(){savedMotion='system';localStorage.setItem('sentinelMotion','system');chosen=false;setMotion(!mq.matches,false);motionToggle.checked=motion;paintMt();audit('settings','Motion preference reset','Following system preference')});
  var demoAuto=localStorage.getItem('sentinelAutoDemo')!=='off';autoToggle.checked=demoAuto;
  speedSelect.value=localStorage.getItem('sentinelDemoSpeed')||'1400';rowsSelect.value=localStorage.getItem('sentinelRowCount')||'7';timeoutSelect.value=localStorage.getItem('sentinelApiTimeout')||'15000';
  autoToggle.addEventListener('change',function(){demoAuto=autoToggle.checked;localStorage.setItem('sentinelAutoDemo',demoAuto?'on':'off');paintMt();audit('settings','Automatic simulation changed',demoAuto?'Enabled':'Paused')});
@@ -108,10 +116,45 @@
  $('#clearAudit').addEventListener('click',function(){if(!confirm('Clear this browser’s local activity log?'))return;localStorage.removeItem(AUDIT_KEY);audit('system','Activity log cleared','Previous local entries were removed');$('#auditStatus').textContent='Previous activity cleared. This action is recorded as the first new event.'});
  renderAccount();
  renderAdmin();
+ /* Reveal the stacked sections as the visitor scrolls and sync the compact
+    navigation with the section in the reading area. */
+ var revealSections=V.filter(function(v){return v.id!=='welcome'});
+ var revealFrame=0;
+ function revealScrollSections(){
+  if(!motion||revealFrame)return;
+  revealFrame=requestAnimationFrame(function(){
+   revealFrame=0;var edge=innerHeight*.92;
+   revealSections.forEach(function(v){if(!v.classList.contains('section-entered')&&v.getBoundingClientRect().top<=edge)v.classList.add('section-entered')});
+  });
+ }
+ function syncRevealMotion(){root.classList.toggle('section-scroll-ready',motion);if(motion)revealScrollSections();updateCardDeal()}
+ addEventListener('scroll',revealScrollSections,{passive:true});addEventListener('resize',revealScrollSections,{passive:true});
+ syncRevealMotion();
+ var scrollFrame=0;
+ function syncScrollSection(){if(scrollFrame)return;scrollFrame=requestAnimationFrame(function(){scrollFrame=0;var aim=innerHeight*.42,chosenView=null,best=Infinity;
+   V.forEach(function(v){if(v.hidden)return;var r=v.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;var distance=aim<r.top?r.top-aim:aim>r.bottom?aim-r.bottom:0;if(distance<best){best=distance;chosenView=v}});
+   if(chosenView){setCurrentView(chosenView.id);if(location.hash!=='#'+chosenView.id)history.replaceState(null,'','#'+chosenView.id)}
+  })}
+ addEventListener('scroll',syncScrollSection,{passive:true});addEventListener('resize',syncScrollSection,{passive:true});
+ /* Restore the original 21st.dev Card Deal motion: cards curl into view in
+    sequence while the warm backlight grows with scroll progress. */
+ function updateCardDeal(){
+  var section=$('#home');if(!section)return;
+  var rect=section.getBoundingClientRect(),range=Math.max(1,rect.height-innerHeight);
+  var progress=Math.max(0,Math.min(1,-rect.top/range));
+  var dealMotionOff=!motion||root.dataset.motion==='off';
+  root.style.setProperty('--deal-form',progress.toFixed(3));
+  var cards=$$('.deal-card');
+  cards.forEach(function(card,index){var dealt=Math.max(0,Math.min(1,(progress-index*.13)/.22));card.style.setProperty('--deal-progress',dealt.toFixed(3));card.style.pointerEvents=dealMotionOff||dealt>.985?'auto':'none'});
+  var welcome=$('#welcome');if(welcome){var away=Math.max(0,Math.min(1,scrollY/Math.max(1,innerHeight*.78)));root.style.setProperty('--welcome-away',away.toFixed(3))}
+ }
+ root.classList.add('card-deal-ready');
+ addEventListener('scroll',updateCardDeal,{passive:true});addEventListener('resize',updateCardDeal);updateCardDeal();
  /* hero illustration */
- var cv=$('#gate'),x=cv.getContext('2d'),W,H,pk=[],fx=[],last=0,css=getComputedStyle(root);
+ var cv=$('#gate'),x=cv&&cv.getContext('2d'),W,H,pk=[],fx=[],last=0,css=getComputedStyle(root);
+ if(cv&&x){
  function rs(){var r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
- addEventListener('resize',rs);
+ if(cv)addEventListener('resize',rs);
  function col(n){return css.getPropertyValue(n).trim()}
  function frame(t){requestAnimationFrame(frame);if(!cv.offsetWidth)return;if(!W||Math.abs(W-cv.getBoundingClientRect().width)>1)rs();css=getComputedStyle(root);
   x.clearRect(0,0,W,H);var gx=W/2,atk=col('--atk'),ok=col('--ok'),br=col('--br'),line=col('--line');
@@ -127,6 +170,7 @@
    x.fillStyle=p.a?atk:ok;x.beginPath();if(p.a)x.rect(p.x-4,p.y-4,8,8);else x.arc(p.x,p.y,3.5,0,6.3);x.fill()}
   for(var q=fx.length-1;q>=0;q--){var f=fx[q];f.x+=f.vx;f.y+=f.vy;f.l-=.03;if(f.l<=0){fx.splice(q,1);continue}x.globalAlpha=f.l;x.fillStyle=atk;x.fillRect(f.x,f.y,3,3);x.globalAlpha=1}}
  requestAnimationFrame(frame);
+ }
  /* UNSW-NB15 live simulation + illustrative fallback */
  var tb=$('#rows'),bars=$('#bars'),recent=[],lastK='n',demoTimer;
  function pick(a){return a[Math.floor(Math.random()*a.length)]}
@@ -202,8 +246,8 @@
   else{el=document.createElement('input');el.type=f.type=='number'?'number':'text';if(f.type=='number'){if(f.min!=null)el.min=f.min;if(f.max!=null)el.max=f.max;el.step=f.step!=null?f.step:'any'}}
   el.id=id;el.name=f.name;if(f.required)el.required=true;l.appendChild(el);if(f.hint){var s=document.createElement('small');s.textContent=f.hint;l.appendChild(s)}mf.appendChild(l)});
  function fillSample(sample){F.forEach(function(f,i){var el=$('#mf'+i);if(el&&sample[f.name]!==undefined){el.value=String(sample[f.name]);el.removeAttribute('aria-invalid')}});mState('ready','Sample UNSW-NB15 flow loaded. Select Analyze record to run prediction.')}
- if($('#mfillNormal'))$('#mfillNormal').addEventListener('click',function(){fillSample({proto:'udp',service:'unknown',state:'INT',dur:0.12,sbytes:496,dbytes:0,spkts:2,dpkts:0,sttl:31,dttl:29,rate:16.7,sload:33066.7,dload:0,smean:248,dmean:0,ct_state_ttl:0,ct_srv_dst:1})});
- if($('#mfillAttack'))$('#mfillAttack').addEventListener('click',function(){fillSample({proto:'tcp',service:'http',state:'FIN',dur:0.51,sbytes:860,dbytes:26136,spkts:12,dpkts:26,sttl:254,dttl:252,rate:73.1,sload:13490.2,dload:410368.6,smean:71.7,dmean:1005.2,ct_state_ttl:1,ct_srv_dst:6})});
+ if($('#mfillNormal'))$('#mfillNormal').addEventListener('click',function(){fillSample({proto:'udp',service:'unknown',state:'INT',dur:0,sbytes:496,dbytes:0,spkts:2,dpkts:0,sttl:254,dttl:0,rate:90909.1})});
+ if($('#mfillAttack'))$('#mfillAttack').addEventListener('click',function(){fillSample({proto:'tcp',service:'http',state:'FIN',dur:0.51,sbytes:860,dbytes:26136,spkts:12,dpkts:26,sttl:62,dttl:252,rate:73.1})});
  function mReady(){var u=apiUrl(),why=[];if(!F.length)why.push('The model’s input schema has not been provided yet. Add its features to FEATURES in config.js.');if(!u)why.push('The model service is not connected yet. Set API_URL in config.js once a backend is running.');
   if(why.length){mState('warn','Analysis is disabled. '+why.join(' '));mbtn.disabled=true}else{mState('ready','Ready. Fill in the UNSW-NB15 flow fields (or load a sample) and select Analyze record.');mbtn.disabled=false}}
  function mRead(){var d={},bad=null,i;for(i=0;i<F.length;i++){var f=F[i],el=$('#mf'+i),v=el.value.trim(),ok=true;el.removeAttribute('aria-invalid');

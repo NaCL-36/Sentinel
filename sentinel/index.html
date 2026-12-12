@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="waveMesh" class="wave-mesh-canvas" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="account" id="account">
  <a class="login-link" id="loginLink" href="#login">Log in</a>
@@ -20,82 +21,118 @@
  </nav>
 </div>
 <div class="island" id="island"><div class="bar">
- <a class="brand" href="#home"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2l11 4v9c0 7-4.600 12-11 15C9.600 27 5 22 5 15V6z" stroke="var(--br2)" stroke-width="2.200"/><circle cx="16" cy="14" r="3.200" fill="var(--br2)"/><path d="M16 17v6" stroke="var(--br2)" stroke-width="2.200" stroke-linecap="round"/></svg>Sentinel</a>
- <span class="cur" id="cur">Overview</span>
+
+ <span class="cur" id="cur">Welcome</span>
  <button id="tg" aria-expanded="false" aria-controls="menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
- <div class="menu" id="menu"><div><nav id="nav"><a href="#home" data-l="Overview" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Overview</span></a><a href="#problems" data-l="Problems" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3z"/><path d="M12 10v4"/></svg><span>Problems</span></a><a href="#dataset" data-l="Dataset" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6"/></svg><span>Dataset</span></a><a href="#live" data-l="Live demo" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Live demo</span></a><a href="#model" data-l="Model" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>Model</span></a><a href="#pipeline" data-l="How it works" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10"/></svg><span>How it works</span></a><a href="#about" data-l="About" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a></nav></div></div></div>
+ <div class="menu" id="menu"><div><nav id="nav"><a href="#home" data-l="Overview" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Overview</span></a><a href="#problems" data-l="Problems" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3z"/><path d="M12 10v4"/></svg><span>Problems</span></a><a href="#dataset" data-l="Dataset" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6"/></svg><span>Dataset</span></a><a href="#live" data-l="Live demo" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Live demo</span></a><a href="#model" data-l="Model" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>Model</span></a><a href="#pipeline" data-l="How it works" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10"/></svg><span>How it works</span></a><a href="#about" data-l="About" style="--i:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a></nav></div></div></div>
 <main id="main">
-<!-- HOME -->
-<section class="view" id="home" tabindex="-1"><div class="wrap">
- <div class="hero">
-  <div>
-   <h1><span>Teaching the model to recognize</span> <em>normal</em> <span>network traffic.</span></h1>
-   <p class="lead">Sentinel is an Explainable AI Network Intrusion Detection System (NIDS) trained on the UNSW-NB15 dataset. Powered by a single Tuned XGBoost classifier and SHAP explainability, it achieves 95.27% binary attack detection accuracy and 83.58% multi-class accuracy across 10 traffic classes.</p>
-   <div class="cta"><a class="btn p" href="#live">Try the live demo</a><a class="btn" href="#model">Analyze a flow</a></div>
+<!-- WELCOME -->
+<section class="view" id="welcome" tabindex="-1" aria-labelledby="welcome-h"><div class="wrap welcome-wrap">
+ <div class="welcome-visual" aria-hidden="true"><div class="welcome-orbit orbit-one"></div><div class="welcome-orbit orbit-two"></div><div class="welcome-core"><svg viewBox="0 0 120 140"><path d="M60 7 104 23v35c0 31-18 55-44 72C34 113 16 89 16 58V23z"/><path d="M60 35v45M39 57l21-22 21 22"/><circle cx="60" cy="87" r="5"/></svg></div></div>
+ <div class="welcome-copy"><h1 id="welcome-h">Sentinel</h1></div>
+ </div>
+ <div class="welcome-scroll" aria-hidden="true"><i></i></div>
+</section>
+<!-- OVERVIEW / CARD DEAL -->
+<section class="view deal-section" id="home" tabindex="-1" aria-label="Sentinel project overview">
+ <div class="deal-stage">
+  <div class="deal-aura" aria-hidden="true"></div>
+  <div class="deal-grid">
+   <a class="deal-card" href="#dataset" aria-label="UNSW-NB15 dataset: 257,673 network flows">
+    <span class="deal-card-top"><span>01 <i> / DATASET</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+    <span class="deal-card-copy"><strong>257,673</strong><b>Network flows</b><span>UNSW-NB15 records · 175,341 train and 82,332 test.</span></span>
+    <span class="deal-card-foot">EXPLORE DATASET <i aria-hidden="true">↗</i></span>
+   </a>
+   <a class="deal-card" href="#model" aria-label="Model accuracy: 95.27 percent binary detection accuracy">
+    <span class="deal-card-top"><span>02 <i> / MODEL</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m0 12h16M7 15l4-5 3 2 6-7"/><path d="M16 5h4v4"/></svg></span>
+    <span class="deal-card-copy"><strong>95.27<small>%</small></strong><b>Binary accuracy</b><span>Tuned XGBoost detects attacks across network traffic.</span></span>
+    <span class="deal-card-foot">ANALYZE A FLOW <i aria-hidden="true">↗</i></span>
+   </a>
+   <a class="deal-card" href="#dataset" aria-label="Feature engineering: 42 core features expanded to 50">
+    <span class="deal-card-top"><span>03 <i> / SIGNALS</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+    <span class="deal-card-copy"><strong>42 <small>→</small> 50</strong><b>Engineered features</b><span>Core flow attributes enriched with domain ratios before encoding.</span></span>
+    <span class="deal-card-foot">SEE THE DATA <i aria-hidden="true">↗</i></span>
+   </a>
+   <a class="deal-card deal-card-accent" href="#pipeline" aria-label="Explainable AI: SHAP feature attributions explain model decisions">
+    <span class="deal-card-top"><span>04 <i> / EXPLAINABILITY</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h16M6 7l-3 8h6L6 7zm12 0-3 8h6l-3-8zM8 21h8"/></svg></span>
+    <span class="deal-card-copy"><strong>SHAP</strong><b>Understand each decision</b><span>Feature attributions show the strongest triggers behind a flagged flow.</span></span>
+    <span class="deal-card-foot">HOW IT WORKS <i aria-hidden="true">↗</i></span>
+   </a>
   </div>
-  <div class="stage">
-   <canvas id="gate" aria-label="Illustrative animation: packets approach a checkpoint; some are marked as suspicious"></canvas>
-   <div class="net3d" id="net3d" role="region" aria-label="Interactive 3D network traffic visualization">
-    <canvas id="net3dCanvas" tabindex="0" aria-label="3D network illustration. Drag to rotate, scroll to zoom, or use the arrow keys."></canvas>
-    <span class="net3d-help" id="net3dHelp" aria-hidden="true"></span>
-    <span class="net3d-tip" id="net3dTip" role="status" aria-live="polite" hidden></span>
+  <div class="deal-scroll-cue" aria-hidden="true"><span>SCROLL TO DEAL</span><i></i></div>
+ </div>
+</section>
+<!-- PROBLEMS / ARC GALLERY -->
+<section class="view arc-gallery-view" id="problems" tabindex="-1" aria-labelledby="arcHeading">
+ <div class="arc-gallery" id="arcGallery">
+  <header class="arc-heading"><h2 id="arcHeading">Three network risks. One clear signal.</h2><p>Scroll or drag to explore.</p></header>
+  <div class="arc-viewport" id="arcViewport" role="region" aria-label="Interactive Sentinel project gallery" tabindex="0">
+   <div class="arc-track" id="arcTrack">
+    <a class="arc-item" href="#pipeline" data-title="Zero-day attacks" data-caption="Learn normal patterns so unfamiliar attack behavior stands out." aria-label="Zero-day attacks: learn normal patterns to spot unfamiliar behavior">
+     <span class="arc-art art-dataset" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M32 85H368M32 130H368M32 175H368M32 220H368M32 265H368M32 310H368M32 355H368M75 48V382M125 48V382M175 48V382M225 48V382M275 48V382M325 48V382"/></g><circle cx="200" cy="215" r="112"/><circle cx="200" cy="215" r="76"/><path class="art-line" d="M200 103a112 112 0 0 1 99 60M200 139a76 76 0 0 1 66 38"/><circle class="art-dot" cx="299" cy="163" r="8"/><circle class="art-dot" cx="124" cy="278" r="6"/><text x="200" y="223" text-anchor="middle">0DAY</text></svg></span>
+     <span class="arc-meta"><small>01 / THREAT</small><b>Zero-day attacks</b><span>Spot unfamiliar traffic patterns</span></span>
+    </a>
+    <a class="arc-item" href="#live" data-title="DDoS traffic" data-caption="Flag high-rate bursts and flows with unusual response patterns." aria-label="DDoS traffic: flag high-rate bursts and unusual response patterns">
+     <span class="arc-art art-model" aria-hidden="true"><svg viewBox="0 0 400 430"><path class="art-grid" d="M42 90H358M42 150H358M42 210H358M42 270H358M42 330H358"/><path class="art-line" d="M200 110v58M115 168h170M115 168v64M285 168v64M115 232h-42v62M115 232h85v62M285 232h-85v62M285 232h42v62"/><g class="art-node"><circle cx="200" cy="103" r="30"/><circle cx="115" cy="168" r="24"/><circle cx="285" cy="168" r="24"/><circle cx="73" cy="300" r="19"/><circle cx="200" cy="300" r="19"/><circle cx="327" cy="300" r="19"/></g><text x="200" y="110" text-anchor="middle">DDOS</text><text x="200" y="377" text-anchor="middle">TRAFFIC BURST</text></svg></span>
+     <span class="arc-meta"><small>02 / THREAT</small><b>DDoS traffic</b><span>Flag high-rate traffic bursts</span></span>
+    </a>
+    <a class="arc-item" href="#model" data-title="Alert overload" data-caption="Surface suspicious flows with clear reasons for analyst review." aria-label="Alert overload: surface suspicious flows with clear review reasons">
+     <span class="arc-art art-features" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M38 90H362M38 150H362M38 210H362M38 270H362M38 330H362M88 54V376M152 54V376M216 54V376M280 54V376M344 54V376"/></g><path class="art-line" d="M75 290l55-63 48 31 69-103 77-65"/><g class="art-dot"><circle cx="75" cy="290" r="10"/><circle cx="130" cy="227" r="10"/><circle cx="178" cy="258" r="10"/><circle cx="247" cy="155" r="10"/><circle cx="324" cy="90" r="10"/></g><text x="200" y="370" text-anchor="middle">ALERT SIGNALS</text></svg></span>
+     <span class="arc-meta"><small>03 / THREAT</small><b>Alert overload</b><span>Prioritize flows for review</span></span>
+    </a>
+    <a class="arc-item" href="#pipeline" data-title="SHAP explanations" data-caption="Feature attributions show which signals contributed most to a prediction." aria-label="SHAP explainability, open project pipeline">
+     <span class="arc-art art-shap" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M54 95H348M54 155H348M54 215H348M54 275H348M54 335H348"/></g><path class="art-axis" d="M200 75V360M60 215H340"/><g class="shap-bars"><path d="M200 125h105M200 175h72M200 225h-98M200 275h-63M200 325h42"/></g><text x="200" y="397" text-anchor="middle">FEATURE IMPACT</text></svg></span>
+     <span class="arc-meta"><small>04 / EXPLAINABILITY</small><b>SHAP explanations</b><span>See why a flow was flagged</span></span>
+    </a>
+    <a class="arc-item" href="#live" data-title="Live flow analysis" data-caption="Explore sample UNSW-NB15 records and their predicted traffic classes." aria-label="Live flow analysis, open live demo">
+     <span class="arc-art art-live" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M44 100H356M44 160H356M44 220H356M44 280H356M44 340H356"/></g><path class="art-line" d="M55 235h60l35-88 53 154 40-111 31 45h71"/><circle class="art-pulse" cx="338" cy="235" r="18"/><text x="200" y="390" text-anchor="middle">UNSW-NB15 TEST FLOWS</text></svg></span>
+     <span class="arc-meta"><small>05 / LIVE DEMO</small><b>Flow analysis</b><span>Inspect traffic classifications</span></span>
+    </a>
+    <a class="arc-item" href="#pipeline" data-title="Detection pipeline" data-caption="Feature processing, XGBoost classification, then SHAP explanation." aria-label="Detection pipeline, open project pipeline">
+     <span class="arc-art art-pipeline" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M55 100H345M55 160H345M55 220H345M55 280H345M55 340H345"/></g><path class="art-line" d="M100 215h74m52 0h74"/><g class="art-node"><rect x="58" y="172" width="82" height="86" rx="20"/><rect x="159" y="172" width="82" height="86" rx="20"/><rect x="260" y="172" width="82" height="86" rx="20"/></g><text x="99" y="224" text-anchor="middle">FLOW</text><text x="200" y="224" text-anchor="middle">MODEL</text><text x="301" y="224" text-anchor="middle">SHAP</text></svg></span>
+     <span class="arc-meta"><small>06 / PROCESS</small><b>Detection pipeline</b><span>From input to explanation</span></span>
+    </a>
+    <a class="arc-item" href="#dataset" data-title="Ten traffic classes" data-caption="Normal traffic plus nine attack categories from the benchmark." aria-label="Ten traffic classes, open dataset details">
+     <span class="arc-art art-classes" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M45 105H355M45 165H355M45 225H355M45 285H355M45 345H355"/></g><g class="class-rings"><circle cx="200" cy="225" r="120"/><circle cx="200" cy="225" r="88"/><circle cx="200" cy="225" r="56"/></g><path class="art-line" d="M200 105v-32m85 68 26-24m4 108h38m-62 84 25 26m-116 10v36m-85-72-27 23m-5-108H45m62-85-24-26"/><circle class="art-pulse" cx="200" cy="73" r="9"/><text x="200" y="232" text-anchor="middle">10</text></svg></span>
+     <span class="arc-meta"><small>07 / CLASSIFICATION</small><b>Traffic classes</b><span>Normal + 9 attack types</span></span>
+    </a>
+    <a class="arc-item" href="#about" data-title="Explainable NIDS" data-caption="A research project pairing machine learning with transparent predictions." aria-label="Explainable NIDS, open about page">
+     <span class="arc-art art-security" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M50 100H350M50 160H350M50 220H350M50 280H350M50 340H350M90 60V370M150 60V370M210 60V370M270 60V370M330 60V370"/></g><path class="art-line" d="M200 90l94 34v76c0 66-39 113-94 143-55-30-94-77-94-143v-76z"/><path class="art-check" d="M158 219l28 28 58-68"/><circle class="art-pulse" cx="294" cy="124" r="8"/></svg></span>
+     <span class="arc-meta"><small>08 / PROJECT</small><b>Explainable NIDS</b><span>Classification with clear evidence</span></span>
+    </a>
    </div>
-   <span class="chip" style="right:14px">Internet</span><span class="chip" style="left:14px">Server</span><span class="chip" style="top:auto;bottom:12px;left:50%;translate:-50% 0">Illustration only</span></div>
+  </div>
+  <div class="arc-controls"><button id="arcPrev" type="button" aria-label="Previous item">←</button><span id="arcPosition" aria-live="polite">01 / 08</span><button id="arcNext" type="button" aria-label="Next item">→</button></div>
+  <div class="arc-cursor" id="arcCursor" aria-hidden="true">VIEW</div>
  </div>
- <div class="stats">
-  <div class="stat"><b data-c="257673">0</b><span>total UNSW-NB15 records (175,341 training + 82,332 testing)</span></div>
-  <div class="stat"><b data-c="42">0</b><span>core features (50 engineered before One-Hot Encoding)</span></div>
-  <div class="stat"><b data-c="10">0</b><span>classes: Normal plus 9 attack categories</span></div>
-  <div class="stat"><b data-c="95.27" data-dec="2" data-suffix="%">0%</b><span>binary accuracy (83.58% multi-class · 0.8246 weighted F1)</span></div>
- </div>
-</div></section>
+</section>
 
-<!-- PROBLEMS -->
-<section class="view" id="problems" tabindex="-1"><div class="wrap">
- <h2 class="h2">Three problems every network faces</h2>
- <p class="sub">Common security challenges that motivate this project.</p>
- <div class="cards">
-  <article class="card">
-   <svg aria-hidden="true" focusable="false" viewBox="0 0 200 150"><circle cx="100" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="100" cy="75" r="38" fill="none" stroke="var(--line)" stroke-width="2"/><path class="sw" d="M100 75L100 13A62 62 0 0 1 150 38Z" fill="var(--br2)" opacity=".35"/><circle class="pulse" cx="140" cy="48" r="6" fill="var(--atk)"/><circle cx="70" cy="95" r="5" fill="var(--ok)"/><circle cx="112" cy="105" r="5" fill="var(--ok)"/></svg>
-   <h3>Zero-day attacks slip past firewalls</h3>
-   <p>Signature-based tools only block what they already know. Attackers change tactics daily, so new attacks walk right in.</p>
-   <p class="fx">Project idea: learn normal behavior and flag records that deviate from it.</p>
+<!-- DATASET / CONTAINER SCROLL -->
+<section class="view dataset-scroll-view" id="dataset" tabindex="-1" aria-label="UNSW-NB15 dataset">
+ <div class="dataset-scroll-stage">
+  <article class="dataset-scroll-card panel" id="datasetScrollCard" aria-labelledby="datasetCardTitle">
+   <header class="dataset-card-head"><div><span class="dataset-live-dot"></span><b id="datasetCardTitle">UNSW-NB15</b><small>NETWORK FLOW BENCHMARK</small></div><span class="dataset-source-tag">ACCS · UNSW CANBERRA</span></header>
+   <div class="dataset-metrics">
+    <div><small>TOTAL RECORDS</small><b>257,673</b><span>175,341 train · 82,332 test</span></div>
+    <div><small>TRAFFIC CLASSES</small><b>10</b><span>Normal + 9 attack types</span></div>
+    <div><small>BINARY ACCURACY</small><b>95.27%</b><span>Attack vs. normal</span></div>
+    <div><small>FEATURE PIPELINE</small><b>42 <i>→</i> 50 <i>→</i> 203</b><span>Core · engineered · encoded</span></div>
+   </div>
+   <div class="dataset-breakdown">
+    <div class="dataset-donut-panel">
+     <span class="dataset-section-label">CLASS DISTRIBUTION</span>
+     <svg class="donut" viewBox="0 0 120 120" id="donut" role="img" aria-label="UNSW-NB15 class distribution for 257,673 network flows"><g transform="rotate(-90 60 60)" id="rings"></g><text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" fill="var(--ink)">257,673</text><text x="60" y="72" text-anchor="middle" font-size="7" fill="var(--mute)">records</text></svg>
+    </div>
+    <div class="dataset-legend-panel"><span class="dataset-section-label">NORMAL + NINE ATTACK CATEGORIES</span><ul class="leg dataset-legend" id="leg"></ul></div>
+   </div>
+   <footer class="dataset-card-foot">
+    <div><b>Model evaluation</b><span>83.58% multi-class accuracy · 0.8246 weighted F1 · tuned XGBoost + SHAP</span></div>
+    <div class="dataset-source-links"><a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset" target="_blank" rel="noopener">UNSW dataset ↗</a><a href="https://doi.org/10.1109/MilCIS.2015.7348942" target="_blank" rel="noopener">Moustafa &amp; Slay, 2015 ↗</a></div>
+   </footer>
   </article>
-  <article class="card">
-   <svg aria-hidden="true" focusable="false" viewBox="0 0 200 150"><rect x="136" y="46" width="44" height="58" rx="8" fill="var(--soft)" stroke="var(--br)" stroke-width="3"/><path d="M146 62h24M146 74h24M146 86h24" stroke="var(--br)" stroke-width="3" stroke-linecap="round"/><g fill="var(--atk)"><circle class="mv" cx="30" cy="40" r="5"/><circle class="mv" style="animation-delay:.5s" cx="30" cy="75" r="5"/><circle class="mv" style="animation-delay:1s" cx="30" cy="110" r="5"/><circle class="mv" style="animation-delay:1.5s" cx="60" cy="58" r="5"/><circle class="mv" style="animation-delay:.8s" cx="60" cy="95" r="5"/></g><path d="M112 30v90" stroke="var(--br2)" stroke-width="4" stroke-linecap="round"/></svg>
-   <h3>DDoS attacks take servers offline</h3>
-   <p>Thousands of fake requests per second knock a bank, a school platform or a shop offline and damage its reputation in minutes.</p>
-   <p class="fx">Project idea: classify traffic so bot-like flows can be told apart from normal ones. Blocking would be left to firewalls and other tools.</p>
-  </article>
-  <article class="card">
-   <svg aria-hidden="true" focusable="false" viewBox="0 0 200 150"><g fill="var(--line)"><circle class="mv" cx="20" cy="30" r="4"/><circle class="mv" style="animation-delay:.4s" cx="20" cy="55" r="4"/><circle class="mv" style="animation-delay:.9s" cx="20" cy="80" r="4"/><circle class="mv" style="animation-delay:1.3s" cx="20" cy="105" r="4"/><circle class="mv" style="animation-delay:1.8s" cx="20" cy="125" r="4"/></g><path d="M70 20h60l-20 50v50l-20-10V70z" fill="var(--soft)" stroke="var(--br)" stroke-width="3" stroke-linejoin="round"/><circle class="pulse" cx="165" cy="75" r="9" fill="var(--atk)"/></svg>
-   <h3>Alert fatigue hides the real breach</h3>
-   <p>Millions of events per minute and thousands of false alarms. Analysts get overwhelmed and miss the attack that matters.</p>
-   <p class="fx">Project idea: classify and rank events so analysts can review the most suspicious first.</p>
-  </article>
+  <span class="dataset-scroll-cue" aria-hidden="true">SCROLL TO EXPLORE <i>↓</i></span>
  </div>
-</div></section>
-
-<!-- DATASET -->
-<section class="view" id="dataset" tabindex="-1"><div class="wrap">
- <h2 class="h2">Built on UNSW-NB15, a modern intrusion benchmark</h2>
- <p class="sub">UNSW-NB15 contains 257,673 total network flow records (175,341 training + 82,332 testing) across Normal traffic and 9 modern attack categories. Sentinel trains a single Tuned XGBoost Classifier achieving 95.27% binary attack detection accuracy, 83.58% multi-class accuracy, and 0.8246 weighted F1-score with SHAP explainability.</p>
- <div class="split">
-  <div class="panel"><svg class="donut" viewBox="0 0 120 120" id="donut" role="img" aria-label="Class distribution of the UNSW-NB15 dataset (257,673 records): Normal 93,000; Generic 58,871; Exploits 44,525; Fuzzers 24,246; DoS 16,353; Reconnaissance 13,987; Analysis 2,677; Backdoor 2,329; Shellcode 1,511; Worms 174"><g transform="rotate(-90 60 60)" id="rings"></g><text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" fill="var(--ink)">257,673</text><text x="60" y="72" text-anchor="middle" font-size="7" fill="var(--mute)">records</text></svg></div>
-  <div class="panel"><ul class="leg" id="leg"></ul></div>
- </div>
- <div class="feat">
-  <div><b>42</b>Core network features per flow (175,341 train + 82,332 test)</div>
-  <div><b>50</b>Engineered features before One-Hot Encoding (203 post-OHE)</div>
-  <div><b>10</b>Target classes: Normal plus 9 attack categories</div>
-  <div><b>95.27%</b>Binary accuracy (83.58% multi-class · 0.8246 weighted F1)</div>
- </div>
- <div class="src"><p>Sources &amp; Dataset Details</p><ul>
- <li><a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset" target="_blank" rel="noopener">UNSW-NB15 Dataset, Australian Centre for Cyber Security (ACCS), UNSW Canberra</a>.</li>
- <li><a href="https://doi.org/10.1109/MilCIS.2015.7348942" target="_blank" rel="noopener">Moustafa &amp; Slay (2015), "UNSW-NB15: A comprehensive data set for network intrusion detection systems"</a>.</li>
- </ul>
- <p>Class counts represent the combined UNSW-NB15 dataset (257,673 total records: 175,341 training + 82,332 testing) across Normal and 9 attack categories: Exploits, Generic, Fuzzers, Reconnaissance, DoS, Analysis, Backdoor, Shellcode, and Worms.</p></div>
- </div></section>
+</section>
 
 <!-- LIVE -->
 <section class="view" id="live" tabindex="-1" aria-labelledby="live-h"><div class="wrap">
@@ -167,7 +204,7 @@
    </section>
    <section class="panel setting-panel" aria-labelledby="access-h"><h3 id="access-h">Accessibility &amp; motion</h3>
     <label class="setting-check"><input id="motionToggle" type="checkbox"> Enable decorative motion</label>
-    <p class="mute">Reduced motion follows your system preference by default. You can override it here.</p>
+    <p class="mute">Decorative motion starts enabled. Turn it off here or choose your system preference.</p>
     <p class="mute" id="motionPref"></p>
     <button class="btn" id="systemMotion" type="button">Use system motion preference</button>
    </section>
@@ -200,7 +237,7 @@
   <h2 class="h2" id="help-h">Help &amp; support</h2><p class="sub">Sentinel demonstrates an intrusion-detection concept. Account features are currently a local interface demo.</p>
  </div></section>
 
- <section class="view" id="admin" tabindex="-1" aria-labelledby="admin-h"><div class="wrap admin-wrap">
+ <section class="view" id="admin" tabindex="-1" aria-labelledby="admin-h" hidden><div class="wrap admin-wrap">
   <h2 class="h2" id="admin-h">Admin activity</h2>
   <p class="sub">Review activity recorded by this browser for this Sentinel site.</p>
   <p class="note" role="note"><strong>Local demo log.</strong> This log keeps the latest 500 events in this browser and can be edited or cleared by anyone using it. The demo login gate is not real admin authentication; this is not a secure audit system and it does not include activity from other browsers or devices. Login events are recorded without email addresses or passwords.</p>
@@ -214,8 +251,25 @@
  </div></section>
 </main>
 
+<footer class="motion-footer" id="motionFooter">
+ <div class="footer-curtain" aria-hidden="true"><div class="footer-grid"></div><div class="footer-aurora"></div></div>
+ <div class="footer-marquee" aria-hidden="true"><div class="footer-marquee-track"><span>OBSERVE <i>✳</i> CLASSIFY <i>✳</i> EXPLAIN <i>✳</i> NETWORK SECURITY <i>✳</i>&nbsp;</span><span>OBSERVE <i>✳</i> CLASSIFY <i>✳</i> EXPLAIN <i>✳</i> NETWORK SECURITY <i>✳</i>&nbsp;</span></div></div>
+ <div class="wrap footer-content">
+  <div class="footer-main"><div><p class="footer-kicker">SENTINEL · NETWORK INTRUSION DETECTION</p><h2>Make network activity<br><em>make sense.</em></h2><p class="footer-description">Explore the dataset, inspect a sample flow, or see how Sentinel explains a prediction.</p></div><a class="footer-cta magnetic-button" href="#welcome"><span>Back to welcome</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14 12 9l5 5M12 9v11M5 4h14"/></svg></a></div>
+  <div class="footer-wordmark" aria-hidden="true">Sentinel</div>
+  <div class="footer-bottom"><a class="footer-brand" href="#welcome">Sentinel <span>Explainable AI · UNSW-NB15</span></a><nav aria-label="Footer navigation"><a href="#home">Overview</a><a href="#dataset">Dataset</a><a href="#live">Live demo</a><a href="#pipeline">How it works</a></nav><span class="footer-note">Research project interface</span></div>
+ </div>
+</footer>
+
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script src="arc-gallery.js"></script>
+<script src="dataset-scroll.js"></script>
+<script src="wave-mesh.js"></script>
+<script src="liquid-metal-cards.js"></script>
 <script src="network3d.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="motion-footer.js"></script>
 </body>
 </html>
