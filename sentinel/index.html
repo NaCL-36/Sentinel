@@ -24,19 +24,25 @@
 
  <span class="cur" id="cur">Welcome</span>
  <button id="tg" aria-expanded="false" aria-controls="menu" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
- <div class="menu" id="menu"><div><nav id="nav"><a href="#home" data-l="Overview" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Overview</span></a><a href="#problems" data-l="Problems" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3z"/><path d="M12 10v4"/></svg><span>Problems</span></a><a href="#dataset" data-l="Dataset" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 2 4 3 8 3s8-1 8-3V6"/></svg><span>Dataset</span></a><a href="#live" data-l="Live demo" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Live demo</span></a><a href="#model" data-l="Model" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>Model</span></a><a href="#pipeline" data-l="How it works" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10"/></svg><span>How it works</span></a><a href="#about" data-l="About" style="--i:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a></nav></div></div></div>
+ <div class="menu" id="menu"><div><nav id="nav"><a href="#live" data-l="Live demo" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Live demo</span></a><a href="#model" data-l="Model" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>Model</span></a><a href="#pipeline" data-l="How it works" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10"/></svg><span>How it works</span></a></nav></div></div></div>
 <main id="main">
 <!-- WELCOME -->
 <section class="view" id="welcome" tabindex="-1" aria-labelledby="welcome-h"><div class="wrap welcome-wrap">
- <div class="welcome-visual" aria-hidden="true"><div class="welcome-orbit orbit-one"></div><div class="welcome-orbit orbit-two"></div><div class="welcome-core"><svg viewBox="0 0 120 140"><path d="M60 7 104 23v35c0 31-18 55-44 72C34 113 16 89 16 58V23z"/><path d="M60 35v45M39 57l21-22 21 22"/><circle cx="60" cy="87" r="5"/></svg></div></div>
- <div class="welcome-copy"><h1 id="welcome-h">Sentinel</h1></div>
+ <div class="welcome-copy">
+  <p class="welcome-kicker">Explainable network security</p>
+  <h1 id="welcome-h"><span>See the signal.</span><em>Understand<br>the threat.</em></h1>
+  <p class="welcome-lead">Sentinel detects suspicious network traffic and explains why each flow was flagged.</p>
+ </div>
+ <div class="welcome-visual" id="sculptureStage" aria-hidden="true">
+  <img class="sculpture-img" id="sculptureImage" src="liquid-sculpture.webp" alt="" width="2048" height="960" decoding="async">
+  <canvas id="liquidSculpture" class="sculpture-canvas"></canvas>
+ </div>
  </div>
  <div class="welcome-scroll" aria-hidden="true"><i></i></div>
 </section>
 <!-- OVERVIEW / CARD DEAL -->
 <section class="view deal-section" id="home" tabindex="-1" aria-label="Sentinel project overview">
  <div class="deal-stage">
-  <div class="deal-aura" aria-hidden="true"></div>
   <div class="deal-grid">
    <a class="deal-card" href="#dataset" aria-label="UNSW-NB15 dataset: 257,673 network flows">
     <span class="deal-card-top"><span>01 <i> / DATASET</i></span><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
@@ -65,45 +71,62 @@
 <!-- PROBLEMS / ARC GALLERY -->
 <section class="view arc-gallery-view" id="problems" tabindex="-1" aria-labelledby="arcHeading">
  <div class="arc-gallery" id="arcGallery">
-  <header class="arc-heading"><h2 id="arcHeading">Three network risks. One clear signal.</h2><p>Scroll or drag to explore.</p></header>
-  <div class="arc-viewport" id="arcViewport" role="region" aria-label="Interactive Sentinel project gallery" tabindex="0">
-   <div class="arc-track" id="arcTrack">
-    <a class="arc-item" href="#pipeline" data-title="Zero-day attacks" data-caption="Learn normal patterns so unfamiliar attack behavior stands out." aria-label="Zero-day attacks: learn normal patterns to spot unfamiliar behavior">
-     <span class="arc-art art-dataset" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M32 85H368M32 130H368M32 175H368M32 220H368M32 265H368M32 310H368M32 355H368M75 48V382M125 48V382M175 48V382M225 48V382M275 48V382M325 48V382"/></g><circle cx="200" cy="215" r="112"/><circle cx="200" cy="215" r="76"/><path class="art-line" d="M200 103a112 112 0 0 1 99 60M200 139a76 76 0 0 1 66 38"/><circle class="art-dot" cx="299" cy="163" r="8"/><circle class="art-dot" cx="124" cy="278" r="6"/><text x="200" y="223" text-anchor="middle">0DAY</text></svg></span>
-     <span class="arc-meta"><small>01 / THREAT</small><b>Zero-day attacks</b><span>Spot unfamiliar traffic patterns</span></span>
-    </a>
-    <a class="arc-item" href="#live" data-title="DDoS traffic" data-caption="Flag high-rate bursts and flows with unusual response patterns." aria-label="DDoS traffic: flag high-rate bursts and unusual response patterns">
-     <span class="arc-art art-model" aria-hidden="true"><svg viewBox="0 0 400 430"><path class="art-grid" d="M42 90H358M42 150H358M42 210H358M42 270H358M42 330H358"/><path class="art-line" d="M200 110v58M115 168h170M115 168v64M285 168v64M115 232h-42v62M115 232h85v62M285 232h-85v62M285 232h42v62"/><g class="art-node"><circle cx="200" cy="103" r="30"/><circle cx="115" cy="168" r="24"/><circle cx="285" cy="168" r="24"/><circle cx="73" cy="300" r="19"/><circle cx="200" cy="300" r="19"/><circle cx="327" cy="300" r="19"/></g><text x="200" y="110" text-anchor="middle">DDOS</text><text x="200" y="377" text-anchor="middle">TRAFFIC BURST</text></svg></span>
-     <span class="arc-meta"><small>02 / THREAT</small><b>DDoS traffic</b><span>Flag high-rate traffic bursts</span></span>
-    </a>
-    <a class="arc-item" href="#model" data-title="Alert overload" data-caption="Surface suspicious flows with clear reasons for analyst review." aria-label="Alert overload: surface suspicious flows with clear review reasons">
-     <span class="arc-art art-features" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M38 90H362M38 150H362M38 210H362M38 270H362M38 330H362M88 54V376M152 54V376M216 54V376M280 54V376M344 54V376"/></g><path class="art-line" d="M75 290l55-63 48 31 69-103 77-65"/><g class="art-dot"><circle cx="75" cy="290" r="10"/><circle cx="130" cy="227" r="10"/><circle cx="178" cy="258" r="10"/><circle cx="247" cy="155" r="10"/><circle cx="324" cy="90" r="10"/></g><text x="200" y="370" text-anchor="middle">ALERT SIGNALS</text></svg></span>
-     <span class="arc-meta"><small>03 / THREAT</small><b>Alert overload</b><span>Prioritize flows for review</span></span>
-    </a>
-    <a class="arc-item" href="#pipeline" data-title="SHAP explanations" data-caption="Feature attributions show which signals contributed most to a prediction." aria-label="SHAP explainability, open project pipeline">
-     <span class="arc-art art-shap" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M54 95H348M54 155H348M54 215H348M54 275H348M54 335H348"/></g><path class="art-axis" d="M200 75V360M60 215H340"/><g class="shap-bars"><path d="M200 125h105M200 175h72M200 225h-98M200 275h-63M200 325h42"/></g><text x="200" y="397" text-anchor="middle">FEATURE IMPACT</text></svg></span>
-     <span class="arc-meta"><small>04 / EXPLAINABILITY</small><b>SHAP explanations</b><span>See why a flow was flagged</span></span>
-    </a>
-    <a class="arc-item" href="#live" data-title="Live flow analysis" data-caption="Explore sample UNSW-NB15 records and their predicted traffic classes." aria-label="Live flow analysis, open live demo">
-     <span class="arc-art art-live" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M44 100H356M44 160H356M44 220H356M44 280H356M44 340H356"/></g><path class="art-line" d="M55 235h60l35-88 53 154 40-111 31 45h71"/><circle class="art-pulse" cx="338" cy="235" r="18"/><text x="200" y="390" text-anchor="middle">UNSW-NB15 TEST FLOWS</text></svg></span>
-     <span class="arc-meta"><small>05 / LIVE DEMO</small><b>Flow analysis</b><span>Inspect traffic classifications</span></span>
-    </a>
-    <a class="arc-item" href="#pipeline" data-title="Detection pipeline" data-caption="Feature processing, XGBoost classification, then SHAP explanation." aria-label="Detection pipeline, open project pipeline">
-     <span class="arc-art art-pipeline" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M55 100H345M55 160H345M55 220H345M55 280H345M55 340H345"/></g><path class="art-line" d="M100 215h74m52 0h74"/><g class="art-node"><rect x="58" y="172" width="82" height="86" rx="20"/><rect x="159" y="172" width="82" height="86" rx="20"/><rect x="260" y="172" width="82" height="86" rx="20"/></g><text x="99" y="224" text-anchor="middle">FLOW</text><text x="200" y="224" text-anchor="middle">MODEL</text><text x="301" y="224" text-anchor="middle">SHAP</text></svg></span>
-     <span class="arc-meta"><small>06 / PROCESS</small><b>Detection pipeline</b><span>From input to explanation</span></span>
-    </a>
-    <a class="arc-item" href="#dataset" data-title="Ten traffic classes" data-caption="Normal traffic plus nine attack categories from the benchmark." aria-label="Ten traffic classes, open dataset details">
-     <span class="arc-art art-classes" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M45 105H355M45 165H355M45 225H355M45 285H355M45 345H355"/></g><g class="class-rings"><circle cx="200" cy="225" r="120"/><circle cx="200" cy="225" r="88"/><circle cx="200" cy="225" r="56"/></g><path class="art-line" d="M200 105v-32m85 68 26-24m4 108h38m-62 84 25 26m-116 10v36m-85-72-27 23m-5-108H45m62-85-24-26"/><circle class="art-pulse" cx="200" cy="73" r="9"/><text x="200" y="232" text-anchor="middle">10</text></svg></span>
-     <span class="arc-meta"><small>07 / CLASSIFICATION</small><b>Traffic classes</b><span>Normal + 9 attack types</span></span>
-    </a>
-    <a class="arc-item" href="#about" data-title="Explainable NIDS" data-caption="A research project pairing machine learning with transparent predictions." aria-label="Explainable NIDS, open about page">
-     <span class="arc-art art-security" aria-hidden="true"><svg viewBox="0 0 400 430"><g class="art-grid"><path d="M50 100H350M50 160H350M50 220H350M50 280H350M50 340H350M90 60V370M150 60V370M210 60V370M270 60V370M330 60V370"/></g><path class="art-line" d="M200 90l94 34v76c0 66-39 113-94 143-55-30-94-77-94-143v-76z"/><path class="art-check" d="M158 219l28 28 58-68"/><circle class="art-pulse" cx="294" cy="124" r="8"/></svg></span>
-     <span class="arc-meta"><small>08 / PROJECT</small><b>Explainable NIDS</b><span>Classification with clear evidence</span></span>
-    </a>
+  <header class="arc-heading"><h2 id="arcHeading">Three network risks. One clear signal.</h2><p>Three priorities for network defense.</p></header>
+  <div class="risk-carousel" id="riskCarousel" aria-roledescription="carousel" aria-label="Network risk briefings">
+   <button class="risk-arrow risk-prev" id="riskPrev" type="button" aria-label="Previous risk">←</button>
+   <div class="risk-stage" id="riskStage" tabindex="0">
+    <article class="risk-card is-active" id="riskCard1" aria-roledescription="slide" aria-label="1 of 3: Zero-day attacks">
+     <div class="risk-cover">
+      <div class="risk-art risk-art-zero" aria-hidden="true"><svg viewBox="0 0 900 500"><path class="risk-grid" d="M40 90H860M40 170H860M40 250H860M40 330H860M40 410H860"/><path class="risk-baseline" d="M45 278C145 272 190 285 270 276S402 286 474 276 596 284 674 276 785 282 855 276"/><path class="risk-signal" d="M45 281C147 269 210 291 274 274S400 286 462 276 518 278 554 272L585 216 610 334 642 185 674 300 709 236 737 278 778 269 855 276"/><circle cx="642" cy="185" r="7"/><circle cx="709" cy="236" r="6"/></svg></div>
+      <div class="risk-cover-top"><span>SENTINEL / THREAT BRIEF</span><span class="risk-counter">01 — 03</span></div>
+      <div class="risk-cover-copy"><span>UNKNOWN PATTERN</span><h3>Zero-day attacks</h3><p>Find what does not belong.</p></div>
+      <div class="risk-stats"><div><small>Signal</small><b>Behavior shift</b></div><div><small>Challenge</small><b>No known signature</b></div><div><small>Sentinel</small><b>Pattern learning</b></div></div>
+      <button class="risk-morph-trigger" type="button" aria-label="Read about zero-day detection">Read briefing <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="risk-detail">
+      <div class="risk-detail-label">01 / ANOMALY DETECTION</div><h3>Zero-day attacks</h3>
+      <p>When an attack has no known signature, Sentinel looks for traffic that departs from learned normal behavior.</p>
+      <div class="risk-detail-facts"><span><small>What changes</small><b>Flow behavior</b></span><span><small>What stands out</small><b>Unfamiliar patterns</b></span><span><small>Where to explore</small><b>Feature signals</b></span></div>
+      <a class="risk-action" href="#pipeline">See how detection works <span aria-hidden="true">↗</span></a>
+     </div>
+    </article>
+    <article class="risk-card" id="riskCard2" aria-roledescription="slide" aria-label="2 of 3: DDoS traffic" aria-hidden="true" inert>
+     <div class="risk-cover">
+      <div class="risk-art risk-art-ddos" aria-hidden="true"><svg viewBox="0 0 900 500"><path class="risk-grid" d="M40 90H860M40 170H860M40 250H860M40 330H860M40 410H860"/><path class="risk-baseline" d="M45 372H855"/><path class="risk-signal" d="M45 370H185L223 364 248 378 278 365 311 370 338 360 363 368 389 362 414 366 440 357 463 363 487 345 508 354 532 318 553 331 574 250 594 280 615 153 637 211 659 103 682 188 706 78 732 163 756 120 780 188 806 142 830 191 855 173"/><g class="risk-bars"><rect x="585" y="330" width="20" height="42" rx="4"/><rect x="620" y="278" width="20" height="94" rx="4"/><rect x="655" y="220" width="20" height="152" rx="4"/><rect x="690" y="174" width="20" height="198" rx="4"/><rect x="725" y="236" width="20" height="136" rx="4"/></g></svg></div>
+      <div class="risk-cover-top"><span>SENTINEL / THREAT BRIEF</span><span class="risk-counter">02 — 03</span></div>
+      <div class="risk-cover-copy"><span>TRAFFIC SURGE</span><h3>DDoS traffic</h3><p>Catch the burst before service degrades.</p></div>
+      <div class="risk-stats"><div><small>Signal</small><b>Flow-rate spike</b></div><div><small>Challenge</small><b>Volume at speed</b></div><div><small>Sentinel</small><b>Traffic analysis</b></div></div>
+      <button class="risk-morph-trigger" type="button" aria-label="Read about DDoS detection">Read briefing <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="risk-detail">
+      <div class="risk-detail-label">02 / TRAFFIC ANALYSIS</div><h3>DDoS traffic</h3>
+      <p>Distributed bursts can overwhelm a service. Sentinel evaluates flow features to distinguish abnormal surges from ordinary activity.</p>
+      <div class="risk-detail-facts"><span><small>What changes</small><b>Traffic volume</b></span><span><small>What stands out</small><b>Unusual bursts</b></span><span><small>Where to explore</small><b>Live flow demo</b></span></div>
+      <a class="risk-action" href="#live">Analyze a sample flow <span aria-hidden="true">↗</span></a>
+     </div>
+    </article>
+    <article class="risk-card" id="riskCard3" aria-roledescription="slide" aria-label="3 of 3: Alert overload" aria-hidden="true" inert>
+     <div class="risk-cover">
+      <div class="risk-art risk-art-alert" aria-hidden="true"><div class="alert-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="alert-priority"><span>HIGH</span><b>Flow 0842</b><small>Confidence 0.96</small></div><div class="alert-priority muted"><span>REVIEW</span><b>Flow 0917</b><small>Confidence 0.72</small></div></div>
+      <div class="risk-cover-top"><span>SENTINEL / THREAT BRIEF</span><span class="risk-counter">03 — 03</span></div>
+      <div class="risk-cover-copy"><span>ANALYST TRIAGE</span><h3>Alert overload</h3><p>Bring the strongest signals forward.</p></div>
+      <div class="risk-stats"><div><small>Signal</small><b>Risk score</b></div><div><small>Challenge</small><b>Too many alerts</b></div><div><small>Sentinel</small><b>Explainable ranking</b></div></div>
+      <button class="risk-morph-trigger" type="button" aria-label="Read about alert prioritization">Read briefing <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="risk-detail">
+      <div class="risk-detail-label">03 / ANALYST REVIEW</div><h3>Alert overload</h3>
+      <p>When many flows need attention, Sentinel surfaces suspicious activity and shows which features contributed to each prediction.</p>
+      <div class="risk-detail-facts"><span><small>What changes</small><b>Review priority</b></span><span><small>What stands out</small><b>Strongest signals</b></span><span><small>Where to explore</small><b>Model analysis</b></span></div>
+      <a class="risk-action" href="#model">Explore model analysis <span aria-hidden="true">↗</span></a>
+     </div>
+    </article>
+   </div>
+   <button class="risk-arrow risk-next" id="riskNext" type="button" aria-label="Next risk">→</button>
+   <div class="risk-navigation" aria-label="Choose a risk briefing">
+    <span id="riskPosition" aria-live="polite">01 / 03</span>
+    <div class="risk-dots"><button class="is-active" type="button" data-risk="0" aria-label="Show zero-day attacks" aria-current="true"></button><button type="button" data-risk="1" aria-label="Show DDoS traffic"></button><button type="button" data-risk="2" aria-label="Show alert overload"></button></div>
    </div>
   </div>
-  <div class="arc-controls"><button id="arcPrev" type="button" aria-label="Previous item">←</button><span id="arcPosition" aria-live="polite">01 / 08</span><button id="arcNext" type="button" aria-label="Next item">→</button></div>
-  <div class="arc-cursor" id="arcCursor" aria-hidden="true">VIEW</div>
  </div>
 </section>
 
@@ -164,14 +187,6 @@
    <tr><th scope="row">Knowledge</th><td>Known static attack fingerprints</td><td>Learned patterns across 50 engineered UNSW-NB15 features</td></tr>
    <tr><th scope="row">Detection accuracy</th><td>Misses novel or obfuscated variants</td><td>95.27% binary accuracy · 83.58% multi-class · 0.8246 weighted F1</td></tr>
    <tr><th scope="row">Explainability</th><td>Rule match only</td><td>Top SHAP feature attributions per flagged attack flow</td></tr></tbody></table></div>
- </div></section>
-
- <section class="view" id="about" tabindex="-1" aria-labelledby="about-h"><div class="wrap">
-  <h2 class="h2" id="about-h">About Sentinel</h2>
-  <p class="sub">Sentinel is an end-to-end, Explainable AI-powered Network Intrusion Detection System (NIDS) trained on the UNSW-NB15 dataset (257,673 total records: 175,341 training + 82,332 testing). It pairs a single Tuned XGBoost Classifier with SHAP explanations behind a FastAPI backend.</p>
-  <div class="panel" style="margin-top:20px"><h3>Run it locally</h3>
-   <p>Start the FastAPI backend and static frontend from the repository root with <code>python -m uvicorn nootbook.app.api:app --reload --host 127.0.0.1 --port 8000</code> and visit <code>http://127.0.0.1:8000</code>. Fonts load from Google Fonts when online and fall back to system fonts otherwise.</p>
-  </div>
  </div></section>
 
  <section class="view" id="model" tabindex="-1" aria-labelledby="model-h"><div class="wrap">
@@ -266,6 +281,7 @@
 <script src="arc-gallery.js"></script>
 <script src="dataset-scroll.js"></script>
 <script src="wave-mesh.js"></script>
+<script type="module" src="liquid-sculpture.js"></script>
 <script src="liquid-metal-cards.js"></script>
 <script src="network3d.js"></script>
 <script defer src="vendor/gsap.min.js"></script>
