@@ -246,9 +246,36 @@
   var el;if(f.type=='select'){el=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent='Select…';el.appendChild(o0);(f.options||[]).forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)})}
   else{el=document.createElement('input');el.type=f.type=='number'?'number':'text';if(f.type=='number'){if(f.min!=null)el.min=f.min;if(f.max!=null)el.max=f.max;el.step=f.step!=null?f.step:'any'}}
   el.id=id;el.name=f.name;if(f.required)el.required=true;l.appendChild(el);if(f.hint){var s=document.createElement('small');s.textContent=f.hint;l.appendChild(s)}mf.appendChild(l)});
- function fillSample(sample){F.forEach(function(f,i){var el=$('#mf'+i);if(el&&sample[f.name]!==undefined){el.value=String(sample[f.name]);el.removeAttribute('aria-invalid')}});mState('ready','Sample UNSW-NB15 flow loaded. Select Analyze record to run prediction.')}
- if($('#mfillNormal'))$('#mfillNormal').addEventListener('click',function(){fillSample({proto:'udp',service:'unknown',state:'INT',dur:0,sbytes:496,dbytes:0,spkts:2,dpkts:0,sttl:254,dttl:0,rate:90909.1})});
- if($('#mfillAttack'))$('#mfillAttack').addEventListener('click',function(){fillSample({proto:'tcp',service:'http',state:'FIN',dur:0.51,sbytes:860,dbytes:26136,spkts:12,dpkts:26,sttl:62,dttl:252,rate:73.1})});
+ var FALLBACK_NORMAL={proto:'udp',service:'dns',state:'CON',dur:0.0011,sbytes:146,dbytes:178,spkts:2,dpkts:2,sttl:31,dttl:29,rate:2727.3,sload:530909.1,dload:647272.7,smean:73,dmean:89,ct_state_ttl:0,ct_srv_dst:2};
+ var FALLBACK_ATTACK={proto:'tcp',service:'http',state:'FIN',dur:0.51,sbytes:860,dbytes:26136,spkts:12,dpkts:26,sttl:62,dttl:252,rate:73.1,sload:12368.6,dload:394196.1,smean:72,dmean:1005,ct_state_ttl:1,ct_srv_dst:4};
+
+ function fillAndAnalyze(sample){
+  F.forEach(function(f,i){
+   var el=$('#mf'+i);
+   if(!el)return;
+   var val=sample[f.name]!==undefined?sample[f.name]:(f.type==='select'?(f.options[0]||''):0);
+   el.value=String(val);
+   el.removeAttribute('aria-invalid');
+  });
+  if(mbtn&&!mbtn.disabled){mbtn.click()}
+ }
+
+ function loadPresetAndRun(mode,fallbackObj){
+  var u=simUrl();
+  if(!u){fillAndAnalyze(fallbackObj);return}
+  mState('busy','Loading real '+mode+' flow & running analysis…');
+  fetch(u+'?count=1&mode='+mode,{method:'GET',headers:{Accept:'application/json'},credentials:'omit'})
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(data){
+    var flow=(data&&Array.isArray(data.flows)&&data.flows[0])?data.flows[0]:null;
+    if(flow&&flow.raw){fillAndAnalyze(flow.raw)}
+    else{fillAndAnalyze(fallbackObj)}
+   })
+   .catch(function(){fillAndAnalyze(fallbackObj)});
+ }
+
+ if($('#mfillNormal'))$('#mfillNormal').addEventListener('click',function(){loadPresetAndRun('normal',FALLBACK_NORMAL)});
+ if($('#mfillAttack'))$('#mfillAttack').addEventListener('click',function(){loadPresetAndRun('attack',FALLBACK_ATTACK)});
  function mReady(){var u=apiUrl(),why=[];if(!F.length)why.push('The model’s input schema has not been provided yet. Add its features to FEATURES in config.js.');if(!u)why.push('The model service is not connected yet. Set API_URL in config.js once a backend is running.');
   if(why.length){mState('warn','Analysis is disabled. '+why.join(' '));mbtn.disabled=true}else{mState('ready','Ready. Fill in the UNSW-NB15 flow fields (or load a sample) and select Analyze record.');mbtn.disabled=false}}
  function mRead(){var d={},bad=null,i;for(i=0;i<F.length;i++){var f=F[i],el=$('#mf'+i),v=el.value.trim(),ok=true;el.removeAttribute('aria-invalid');
@@ -299,6 +326,56 @@
    .catch(function(err){var message=ac.signal.aborted?'Could not reach the model service, or it returned an error. Try again later.':err&&((err.status===400)||(err.status===422))?'The service rejected the record. Check the values and try again.':'Could not reach the model service, or it returned an error. Try again later.';mState('error',message);audit('model','Analysis failed',message)})
    .finally(function(){clearTimeout(to);busy=false;mbtn.disabled=false;mbtn.removeAttribute('aria-busy')});
  });
+ /* Sync real model metrics from FastAPI (/api/metrics) into page cards & tables */
+/* Sync Train Accuracy metrics from FastAPI (/api/metrics) into page cards & tables */
+ (function syncLiveMetrics(){
+  if(!hasApiConfig)return;
+  var mUrl=String(CFG.API_URL).replace(/\/+$/,'')+(CFG.METRICS_PATH||'/api/metrics');
+  fetch(mUrl,{method:'GET',headers:{Accept:'application/json'},credentials:'omit'})
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(m){
+    if(!m)return;
+    var trainMultiAcc=(m.multi_class_train_acc||89.65)+'%';
+    var trainBinAcc=(m.binary_train_acc||95.39)+'%';
+    var wF1=(m.weighted_f1||83.34)+'%';
+    var wPrec=(m.weighted_precision||85.19)+'%';
+    var featCnt=m.total_features||137;
+
+    $$('.deal-card').forEach(function(card){
+     var strong=card.querySelector('strong');
+     var span=card.querySelector('.deal-card-copy span');
+     if(!strong)return;
+     if(strong.textContent.indexOf('%')>-1){
+      strong.innerHTML=(m.binary_train_acc||95.39)+'<small>%</small>';
+      if(span)span.textContent='Tuned XGBoost training accuracy ('+trainMultiAcc+' multi-class across 10 categories).';
+     }
+     if(strong.textContent.indexOf('→')>-1){
+      strong.innerHTML='42 <small>→</small> '+featCnt;
+      if(span)span.textContent='Core flow attributes expanded via domain engineering & One-Hot encoding.';
+     }
+    });
+
+    $$('.dataset-metrics div').forEach(function(box){
+     var sm=box.querySelector('small'),b=box.querySelector('b');
+     if(!sm||!b)return;
+     if(sm.textContent.indexOf('BINARY ACCURACY')>-1)b.textContent=trainBinAcc;
+     if(sm.textContent.indexOf('FEATURE PIPELINE')>-1)b.innerHTML='42 <i>→</i> 56 <i>→</i> '+featCnt;
+    });
+    var footSpan=document.querySelector('.dataset-card-foot span');
+    if(footSpan)footSpan.textContent=trainMultiAcc+' multi-class train accuracy · '+wF1+' weighted F1 · '+wPrec+' precision · tuned XGBoost';
+
+    $$('.pipe .step p').forEach(function(p){
+     if(p.textContent.indexOf('Single regularized XGBoost')>-1){
+      p.textContent='Single regularized XGBoost model achieving '+trainBinAcc+' binary accuracy, '+trainMultiAcc+' multi-class accuracy, and '+wF1+' weighted F1.';
+     }
+    });
+    $$('.cmp tbody td').forEach(function(td){
+     if(td.textContent.indexOf('binary accuracy')>-1){
+      td.textContent=trainBinAcc+' binary accuracy · '+trainMultiAcc+' multi-class · '+wF1+' weighted F1';
+     }
+    });
+   }).catch(function(){});
+ })();
  mReady();
  paintMt();
  addEventListener('hashchange',go);

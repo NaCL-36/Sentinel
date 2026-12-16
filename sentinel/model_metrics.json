@@ -1,0 +1,70 @@
+{
+  "model_name": "XGBoost Tuned Multi-Class NIDS",
+  "dataset": "UNSW-NB15 (Deduplicated & Engineered)",
+  "total_unique_flows": 162745,
+  "total_features": 128,
+  "multi_class_train_acc": 89.65,
+  "multi_class_test_acc": 82.15,
+  "binary_test_acc": 92.05,
+  "binary_f1_score": 91.8,
+  "weighted_precision": 85.19,
+  "weighted_recall": 82.15,
+  "weighted_f1": 83.34,
+  "macro_precision": 63.29,
+  "macro_recall": 65.25,
+  "macro_f1": 62.79,
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "top_features": [
+    {
+      "feature": "service_state_dns_INT",
+      "importance": 0.2561
+    },
+    {
+      "feature": "sttl",
+      "importance": 0.0755
+    },
+    {
+      "feature": "ttl_diff",
+      "importance": 0.0498
+    },
+    {
+      "feature": "ct_state_ttl",
+      "importance": 0.0466
+    },
+    {
+      "feature": "proto_service_udp_dns",
+      "importance": 0.045
+    },
+    {
+      "feature": "service_state_unknown_INT",
+      "importance": 0.0326
+    },
+    {
+      "feature": "ttl_ratio",
+      "importance": 0.0312
+    },
+    {
+      "feature": "service_state_http_FIN",
+      "importance": 0.029
+    },
+    {
+      "feature": "proto_service_tcp_http",
+      "importance": 0.0284
+    },
+    {
+      "feature": "state_FIN",
+      "importance": 0.0235
+    }
+  ]
+}
